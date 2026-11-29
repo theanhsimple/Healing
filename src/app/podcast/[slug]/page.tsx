@@ -9,9 +9,10 @@ import { Breadcrumb } from "@/components/postcard/breadcrumb";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Container } from "@/components/ui/container";
 import {
+  episodeNo,
   formatAirDate,
   getEpisode,
-  podcastEpisodes,
+  nextEpisode,
   podcastSeries,
   publishedEpisodes,
 } from "@/data/podcast";
@@ -27,7 +28,7 @@ export async function generateMetadata({
   const episode = getEpisode((await params).slug);
   if (!episode) return { title: "Không tìm thấy" };
   return {
-    title: `Tập ${String(episode.number).padStart(2, "0")} · ${episode.title}`,
+    title: `Tập ${episodeNo(episode)} · ${episode.title}`,
     description: episode.tagline,
     openGraph: { type: "article", images: episode.poster ? [episode.poster.src] : undefined },
   };
@@ -59,8 +60,8 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
   const episode = getEpisode(slug);
   if (!episode) notFound();
 
-  const number = String(episode.number).padStart(2, "0");
-  const next = podcastEpisodes.find((e) => e.number === episode.number + 1);
+  const number = episodeNo(episode);
+  const next = nextEpisode(episode);
 
   return (
     <article>
@@ -90,6 +91,7 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
           <header>
             <p className="eyebrow text-accent">
               {podcastSeries.englishTitle} · Tập {number}
+              {episode.badge ? ` · ${episode.badge}` : null}
             </p>
             <h1 className="mt-4 font-display text-display-xl font-medium text-balance">
               {episode.title}

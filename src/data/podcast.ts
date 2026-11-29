@@ -16,7 +16,10 @@ export interface ScriptSection {
 }
 
 export interface PodcastEpisode {
+  /** 1, 2, 3 … for the season; a decimal (3.1) is a bonus episode that sits after its parent. */
   number: number;
+  /** Short label for bonus episodes, e.g. "Sunday Extra". */
+  badge?: string;
   slug: string;
   title: string;
   tagline?: string;
@@ -701,6 +704,147 @@ A little pause. A little piece of you.
   },
 ];
 
+const episode031Script: ScriptSection[] = [
+  {
+    label: "Mở đầu",
+    paragraphs: passage(`
+Có một con phố mà mỗi tối, khi trời vừa tối, những ngọn đèn trong nhà sẽ lần lượt sáng lên.
+
+Đèn ở tiệm bánh.
+
+Đèn trong căn phòng có chiếc đàn piano.
+
+Đèn trên ban công nơi người ta thường trồng những chậu hoa nhỏ.
+
+Và ở cuối con phố, có một ô cửa sổ luôn sáng muộn hơn tất cả.
+
+Không ai biết vì sao.
+
+Người đi ngang qua chỉ thấy ánh đèn vàng dịu dàng nằm sau lớp rèm mỏng, giống như một ngôi sao nhỏ đã chọn ở lại mặt đất.
+
+Cho đến một tối, người ta nhận ra…
+
+Ngọn đèn ấy không sáng nữa.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Tối hôm đó, con phố có vẻ tối hơn thường lệ.
+
+Tiệm bánh đã đóng cửa.
+
+Căn phòng có chiếc đàn piano cũng tắt đèn.
+
+Những chậu hoa trên ban công nằm im trong bóng tối.
+
+Chỉ còn ô cửa sổ cuối phố, nơi ánh đèn đã không còn xuất hiện.
+
+Một vài người đi ngang chậm lại.
+
+Có người nhìn lên.
+
+Có người tự hỏi liệu trong căn nhà ấy có chuyện gì không.
+
+Nhưng chẳng ai biết phải làm gì.
+
+Đêm tiếp tục trôi.
+
+Gió thổi qua những mái nhà.
+
+Một chiếc lá khô lăn trên vỉa hè.
+
+Rồi từ phía bên kia con phố, có một ngọn đèn nhỏ được bật lên.
+
+Không phải ở ô cửa sổ cuối phố.
+
+Mà ở căn nhà đối diện.
+
+Một lúc sau, thêm một ngọn đèn nữa sáng lên.
+
+Rồi thêm một ngọn.
+
+Chẳng ai hẹn trước.
+
+Chẳng ai bảo ai.
+
+Nhưng từng ô cửa sổ trên con phố bắt đầu sáng lên, như thể những vì sao đang lần lượt thức dậy.
+
+Ánh sáng không đủ mạnh để xua hết bóng tối.
+
+Nhưng nó đủ để con phố không còn cô đơn.
+
+Sáng hôm sau, ô cửa sổ cuối phố vẫn đóng.
+
+Đến chiều, một cánh cửa mở ra.
+
+Một chậu hoa nhỏ được đặt bên bậc thềm.
+
+Và tối hôm ấy, ngọn đèn vàng lại sáng.
+
+Không ai hỏi vì sao nó đã tắt.
+
+Không ai hỏi chuyện gì đã xảy ra.
+
+Những ô cửa sổ khác cũng không tắt đi.
+
+Chúng cứ sáng như vậy, thêm một lúc lâu.
+`),
+  },
+  {
+    label: "Suy ngẫm",
+    paragraphs: passage(`
+Có lẽ, đôi khi chúng ta không cần một ai đó đến và làm mọi chuyện trở nên tốt đẹp ngay lập tức.
+
+Có những ngày, điều dễ chịu nhất chỉ là biết rằng ngoài kia vẫn có một ánh đèn đang sáng.
+
+Một người nhớ đến mình.
+
+Một tin nhắn đến đúng lúc.
+
+Một lời hỏi thăm không cần phải trả lời ngay.
+
+Hay chỉ là cảm giác rằng, dù hôm nay mình hơi lặng im, thế giới vẫn dành cho mình một chỗ nhỏ.
+
+Không phải mọi ánh sáng đều cần phải thật rực rỡ.
+
+Có những ánh sáng chỉ cần đủ dịu dàng để người khác biết rằng…
+
+Họ không phải đi qua đêm tối một mình.
+`),
+  },
+  {
+    label: "Lời kết",
+    paragraphs: passage(`
+Nếu tối nay em đang ở trong một căn phòng yên tĩnh,
+
+Mong rằng có một ngọn đèn nhỏ khiến em thấy dễ chịu.
+
+Có thể là ánh đèn trên bàn.
+
+Có thể là ánh sáng từ màn hình điện thoại.
+
+Hoặc có thể là một người đang nghĩ đến em, dù không nói ra thành lời.
+
+Và nếu em tình cờ trở thành ngọn đèn của ai đó,
+
+Mong rằng em cũng nhớ giữ lại một chút ánh sáng cho chính mình.
+
+Chúc em một tối Chủ nhật bình yên.
+
+Một đêm không cần quá nhiều điều xảy ra.
+
+Chỉ cần có một nơi để trở về,
+
+Và một ánh sáng nhỏ vẫn chờ em ở đó.
+
+Hẹn gặp em ở chiếc postcard tiếp theo.
+
+A little pause. A little piece of you.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -770,6 +914,29 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode03Script,
   },
+  {
+    number: 3.1,
+    badge: "Sunday Extra",
+    slug: "tap-03-1-ngon-den-o-cua-so-cuoi-pho",
+    title: "Ngọn đèn ở cửa sổ cuối phố",
+    tagline:
+      "Có những ánh sáng không quá rực rỡ, nhưng đủ để em biết rằng, mình không đi qua đêm tối một mình.",
+    airDate: "2026-11-29",
+    durationLabel: "3 phút 46 giây",
+    status: "published",
+    keyMessage: "Không phải mọi ánh sáng đều cần phải thật rực rỡ.",
+    poster: {
+      src: asset("/images/podcast/tap-03-1-ngon-den-o-cua-so-cuoi-pho.jpg"),
+      alt: "Poster tập 03.1: con phố về đêm, ô cửa sổ sáng đèn vàng, đèn lồng và tách trà trên bàn đá ướt mưa — Ngọn đèn ở cửa sổ cuối phố",
+      width: 1086,
+      height: 1448,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-03-1-ngon-den-o-cua-so-cuoi-pho.mp3?v=1"),
+      durationSeconds: 226,
+    },
+    script: episode031Script,
+  },
   upcoming(4, "tap-04", "Những chiếc mặt nạ trưởng thành", "2026-12-01"),
   upcoming(5, "tap-05", "Tiệm bán những ngày vui", "2026-12-03", "Một câu chuyện tưởng tượng có chút hài hước"),
   upcoming(6, "tap-06", "Thành phố lúc 7 giờ sáng", "2026-12-06", "Vẻ đẹp của những khởi đầu bình thường"),
@@ -788,12 +955,31 @@ export function getEpisode(slug: string): PodcastEpisode | undefined {
 }
 
 /** Four weeks of three episodes, as planned. */
+/** "03", or "03.1" for a bonus episode. */
+export function episodeNo(episode: Pick<PodcastEpisode, "number">): string {
+  const [whole, part] = String(episode.number).split(".");
+  return whole.padStart(2, "0") + (part ? `.${part}` : "");
+}
+
+/** The episode that follows in the schedule (bonus episodes included). */
+export function nextEpisode(episode: PodcastEpisode): PodcastEpisode | undefined {
+  return [...podcastEpisodes].sort((a, b) => a.number - b.number).find((e) => e.number > episode.number);
+}
+
+/** Season weeks by air date, so a bonus episode joins its week without shifting the others. */
 export function episodesByWeek(): { week: number; range: string; episodes: PodcastEpisode[] }[] {
-  const ranges = ["24/11 – 29/11", "01/12 – 06/12", "08/12 – 13/12", "15/12 – 20/12"];
-  return ranges.map((range, i) => ({
+  const weeks = [
+    { range: "24/11 – 29/11", from: "2026-11-24", to: "2026-11-30" },
+    { range: "01/12 – 06/12", from: "2026-12-01", to: "2026-12-07" },
+    { range: "08/12 – 13/12", from: "2026-12-08", to: "2026-12-14" },
+    { range: "15/12 – 20/12", from: "2026-12-15", to: "2026-12-21" },
+  ];
+  return weeks.map((w, i) => ({
     week: i + 1,
-    range,
-    episodes: podcastEpisodes.slice(i * 3, i * 3 + 3),
+    range: w.range,
+    episodes: podcastEpisodes
+      .filter((e) => e.airDate >= w.from && e.airDate < w.to)
+      .sort((a, b) => a.number - b.number),
   }));
 }
 

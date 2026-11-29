@@ -4,13 +4,13 @@ import { EpisodePoster } from "@/components/podcast/episode-poster";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { formatAirDate, podcastEpisodes, podcastSeries, type PodcastEpisode } from "@/data/podcast";
+import { episodeNo, formatAirDate, nextEpisode, podcastSeries, type PodcastEpisode } from "@/data/podcast";
 import { routes } from "@/lib/routes";
 
 /** Home: the podcast's latest episode — compact, one screen tall at most. */
 export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
-  const number = String(episode.number).padStart(2, "0");
-  const next = podcastEpisodes.find((e) => e.number === episode.number + 1);
+  const number = episodeNo(episode);
+  const next = nextEpisode(episode);
   const href = `${routes.podcastEpisode(episode.slug)}${episode.audio ? "#nghe" : ""}`;
 
   return (
@@ -37,6 +37,7 @@ export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
           >
             <span className="block text-base font-normal not-italic text-muted md:text-lg">
               Tập {number}
+              {episode.badge ? ` · ${episode.badge}` : null}
             </span>
             {episode.title}
           </h2>

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
+  episodeNo,
   episodesByWeek,
   formatAirDate,
   formatAirDateShort,
@@ -77,7 +78,7 @@ export default function PodcastPage() {
             </Link>
             <div className="col-span-4 md:col-span-4 lg:col-span-6 lg:col-start-7">
               <p className="eyebrow text-accent">
-                Tập {String(latest.number).padStart(2, "0")} · Mới nhất
+                Tập {episodeNo(latest)} · Mới nhất
               </p>
               <h2
                 id="latest-episode"
@@ -102,7 +103,7 @@ export default function PodcastPage() {
                 <Link href={`${routes.podcastEpisode(latest.slug)}${latest.audio ? "#nghe" : ""}`}>
                   {latest.audio ? <Headphones aria-hidden /> : null}
                   {latest.audio
-                    ? `Nghe tập ${String(latest.number).padStart(2, "0")}`
+                    ? `Nghe tập ${episodeNo(latest)}`
                     : "Đọc tấm bưu thiếp"}
                   {latest.audio ? null : <ArrowRight aria-hidden />}
                 </Link>
@@ -138,11 +139,12 @@ export default function PodcastPage() {
                     const body = (
                       <>
                         <span className="text-xs text-muted tabular-nums">
-                          {String(episode.number).padStart(2, "0")}
+                          {episodeNo(episode)}
                         </span>
                         <span className="min-w-0">
                           <span className="block text-xs text-muted">
                             {formatAirDateShort(episode.airDate)}
+                            {episode.badge ? ` · ${episode.badge}` : null}
                           </span>
                           <span
                             className={

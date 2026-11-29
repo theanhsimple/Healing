@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "cn";
-import type { PodcastEpisode } from "@/data/podcast";
+import { episodeNo, type PodcastEpisode } from "@/data/podcast";
 
 interface EpisodePosterProps {
   episode: PodcastEpisode;
@@ -25,7 +25,7 @@ export function EpisodePoster({ episode, sizes, preload, className }: EpisodePos
       ) : (
         <div className="flex h-full flex-col justify-between p-6 text-[#f7f7f4]">
           <p className="eyebrow text-[#f7f7f4]/60">The Little Postcard Project</p>
-          <p className="font-display text-6xl italic">{String(episode.number).padStart(2, "0")}</p>
+          <p className="font-display text-6xl italic">{episodeNo(episode)}</p>
         </div>
       )}
     </div>
