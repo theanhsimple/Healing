@@ -845,6 +845,223 @@ A little pause. A little piece of you.
   },
 ];
 
+const episode04Script: ScriptSection[] = [
+  {
+    label: "Mở đầu",
+    paragraphs: passage(`
+Có một cơn mưa nhỏ ghé qua khu vườn vào cuối buổi chiều.
+
+Mưa không lớn.
+
+Chỉ đủ làm những chiếc lá xanh hơn một chút, làm mặt đường lấp lánh, và để lại vài vũng nước trong veo dưới hiên nhà.
+
+Ở góc sân, có một chiếc thuyền giấy nằm cạnh chậu hoa.
+
+Chiếc thuyền được gấp từ một trang giấy màu kem.
+
+Trên thân thuyền có một dòng chữ viết bằng bút chì:
+
+Chúc bạn có một chuyến đi thật vui.
+
+Không ai biết chiếc thuyền ấy được gấp từ khi nào.
+
+Nhưng khi những giọt mưa cuối cùng rơi xuống, nó khẽ trôi đi.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Chiếc thuyền giấy bắt đầu chuyến đi của mình từ một vũng nước nhỏ bên cạnh bậc thềm.
+
+Nước đưa nó đi qua những viên gạch đỏ.
+
+Qua một chiếc lá bàng vừa rụng.
+
+Rồi chậm rãi trôi vào khu vườn.
+
+Ở đó, chiếc thuyền gặp một chiếc lá xanh đang nằm trên mặt nước.
+
+Chiếc lá hỏi:
+
+“Bạn đi đâu vậy?”
+
+Chiếc thuyền đáp:
+
+“Mình cũng chưa biết nữa.”
+
+Chiếc lá khẽ xoay một vòng.
+
+“Vậy thì đi cùng mình một đoạn nhé.”
+
+Thế là chiếc thuyền tiếp tục trôi.
+
+Nước trong khu vườn rất hiền.
+
+Nó không đưa chiếc thuyền đi quá nhanh.
+
+Thỉnh thoảng, một cơn gió nhẹ thổi qua, làm chiếc thuyền nghiêng sang bên này rồi lại bên kia.
+
+Những giọt nước đọng trên thành thuyền lấp lánh như những viên ngọc nhỏ.
+
+Ở cuối khu vườn, có một chiếc cầu gỗ.
+
+Dưới cầu, nước chảy qua một khe đá hẹp.
+
+Chiếc thuyền giấy hơi mắc lại.
+
+Nó đứng yên một lúc, không biết phải làm thế nào.
+
+Rồi một chiếc lá khác trôi đến.
+
+Chiếc lá chạm nhẹ vào mạn thuyền.
+
+Chiếc thuyền xoay một vòng.
+
+Và thế là nó đi qua được.
+
+Phía bên kia chiếc cầu, khu vườn mở ra một khoảng trời rộng hơn.
+
+Mưa đã tạnh.
+
+Những đám mây màu xám nhạt đang trôi về phía xa.
+
+Trên mặt nước, ánh chiều còn sót lại nằm thành những vệt vàng dài.
+
+Chiếc thuyền giấy trôi qua một bụi hoa nhỏ.
+
+Một con chuồn chuồn đậu xuống chiếc lá bên cạnh.
+
+Nó có đôi cánh trong suốt, mỏng như hai mảnh kính.
+
+Chiếc thuyền muốn hỏi con chuồn chuồn rằng phía trước còn bao xa.
+
+Nhưng con chuồn chuồn đã bay đi mất.
+
+Chỉ để lại một vòng tròn rất nhỏ trên mặt nước.
+
+Một lúc sau, chiếc thuyền đến một hồ nước.
+
+Hồ nằm giữa khu vườn, dưới một cây liễu già.
+
+Nước ở đây rộng và yên.
+
+Chiếc thuyền giấy không còn trôi nhanh nữa.
+
+Nó cứ nằm trên mặt hồ, nhẹ nhàng đung đưa theo những gợn sóng.
+
+Bầu trời phản chiếu xuống nước.
+
+Một đám mây trắng đi ngang qua.
+
+Chiếc thuyền nhìn thấy bóng mình bên dưới.
+
+Nó có một chiếc bóng dài, hơi méo, nhưng rất đẹp.
+
+Rồi trời tối dần.
+
+Những ngọn đèn trong khu vườn lần lượt sáng lên.
+
+Một chiếc đèn bên cửa sổ.
+
+Một chiếc đèn ở lối đi.
+
+Và một chiếc đèn nhỏ gần bờ hồ.
+
+Ánh sáng rơi xuống mặt nước, chạm vào chiếc thuyền giấy.
+
+Chiếc thuyền không biết mình đã đi xa đến đâu.
+
+Nó cũng không biết ngày mai sẽ trôi về hướng nào.
+
+Nhưng đêm ấy, mặt hồ rất yên.
+
+Và chiếc thuyền được nằm dưới bầu trời đầy sao.
+
+Sáng hôm sau, người chăm vườn đi dọc bờ hồ.
+
+Ông nhìn thấy chiếc thuyền giấy đang nằm cạnh một chiếc lá sen.
+
+Ông nhẹ nhàng nhặt nó lên.
+
+Thân thuyền đã hơi mềm.
+
+Một góc giấy bị cong.
+
+Nhưng dòng chữ bằng bút chì vẫn còn đọc được.
+
+Chúc bạn có một chuyến đi thật vui.
+
+Người chăm vườn mỉm cười.
+
+Ông đặt chiếc thuyền lên chiếc bàn gỗ dưới mái hiên, bên cạnh một bình hoa nhỏ.
+
+Nắng buổi sáng đi qua khu vườn.
+
+Một con chim sẻ đậu xuống hàng rào.
+
+Và ở đâu đó, một cơn mưa khác đang bắt đầu hình thành trên những đám mây xa.
+`),
+  },
+  {
+    label: "Suy ngẫm",
+    paragraphs: passage(`
+Có những chuyến đi rất nhỏ.
+
+Nhỏ đến mức chẳng ai nghĩ rằng chúng là một chuyến đi.
+
+Một chiếc thuyền giấy trôi qua khu vườn.
+
+Một chiếc lá đi theo dòng nước.
+
+Một cơn mưa ghé qua mái nhà rồi lại rời đi.
+
+Nhưng trong những điều bé xíu ấy, vẫn có cả một bầu trời.
+
+Có những cuộc gặp gỡ chỉ kéo dài vài phút.
+
+Có những nơi mình chỉ đi qua một lần.
+
+Và có những buổi chiều, dù chẳng có gì đặc biệt xảy ra, vẫn khiến mình nhớ mãi.
+
+Có lẽ vì thế mà đôi khi, những điều đẹp nhất không cần phải ở lại thật lâu.
+
+Chỉ cần chúng đã từng ghé qua.
+`),
+  },
+  {
+    label: "Lời kết",
+    paragraphs: passage(`
+Nếu hôm nay em có một ngày hơi dài,
+
+Mong rằng tối nay em sẽ có một khoảng thời gian thật dễ chịu.
+
+Có thể là một bản nhạc nhỏ.
+
+Một cốc nước ấm.
+
+Hay vài phút ngồi bên cửa sổ, nhìn trời chuyển màu.
+
+Và nếu ngoài kia có một cơn mưa,
+
+Mong em sẽ nghe thấy tiếng mưa thật khẽ.
+
+Như một chiếc thuyền giấy đang đi qua khu vườn.
+
+Không vội vàng.
+
+Không cần biết mình sẽ đến đâu.
+
+Chỉ nhẹ nhàng trôi qua một buổi chiều.
+
+Chúc em ngủ ngon.
+
+Hẹn gặp em ở chiếc postcard tiếp theo.
+
+A little pause. A little piece of you.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -937,7 +1154,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode031Script,
   },
-  upcoming(4, "tap-04", "Những chiếc mặt nạ trưởng thành", "2026-12-01"),
+  {
+    number: 4,
+    slug: "tap-04-chiec-thuyen-giay-di-qua-mua-mua",
+    title: "Chiếc thuyền giấy đi qua mùa mưa",
+    tagline: "Một chuyến đi rất nhỏ, qua cơn mưa, khu vườn và những điều dịu dàng bất ngờ…",
+    airDate: "2026-12-01",
+    durationLabel: "5 phút 41 giây",
+    status: "published",
+    keyMessage: "Những điều đẹp nhất không cần phải ở lại thật lâu.",
+    poster: {
+      src: asset("/images/podcast/tap-04-chiec-thuyen-giay-di-qua-mua-mua.jpg"),
+      alt: "Poster tập 04: chiếc thuyền giấy trôi trên dòng nước mưa trong khu vườn lúc hoàng hôn, đèn lồng, hoa cẩm tú cầu và cây cầu gỗ — Chiếc thuyền giấy đi qua mùa mưa",
+      width: 1086,
+      height: 1448,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-04-chiec-thuyen-giay-di-qua-mua-mua.mp3?v=1"),
+      durationSeconds: 341,
+    },
+    script: episode04Script,
+  },
   upcoming(5, "tap-05", "Tiệm bán những ngày vui", "2026-12-03", "Một câu chuyện tưởng tượng có chút hài hước"),
   upcoming(6, "tap-06", "Thành phố lúc 7 giờ sáng", "2026-12-06", "Vẻ đẹp của những khởi đầu bình thường"),
   upcoming(7, "tap-07", "Khoảng cách và sự thấu hiểu", "2026-12-08", "Gần gũi không đồng nghĩa với kiểm soát"),
