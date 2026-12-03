@@ -1062,6 +1062,495 @@ A little pause. A little piece of you.
   },
 ];
 
+const episode05Script: ScriptSection[] = [
+  {
+    label: "Mở đầu",
+    paragraphs: passage(`
+Ở cuối một con phố nhỏ,
+
+có một tiệm may chỉ mở cửa vào những ngày có gió.
+
+Trước cửa tiệm treo một chiếc chuông bằng thủy tinh.
+
+Mỗi khi gió ghé qua,
+
+chuông lại ngân lên một tiếng rất khẽ.
+
+Người trong phố kể rằng,
+
+ông chủ tiệm có thể may được mọi thứ dành cho gió.
+
+Áo cho những cơn gió mùa xuân,
+
+khăn cho những cơn gió lạnh đầu đông,
+
+và cả những chiếc túi nhỏ
+
+để gió mang theo hương hoa đi khắp nơi.
+
+Nhưng có một cơn gió nhỏ,
+
+đã đi qua tiệm rất nhiều lần
+
+mà chưa bao giờ dừng lại.
+
+Cho đến một ngày…
+`),
+  },
+  {
+    label: "Cơn gió không biết mệt",
+    paragraphs: passage(`
+Cơn gió ấy sống ở một khu vườn nằm phía sau ngọn đồi.
+
+Mỗi sáng, nó đánh thức những bông hoa còn đang ngủ.
+
+Nó lướt qua mặt hồ,
+
+làm những gợn nước nhỏ xíu chạy đuổi nhau.
+
+Nó ghé bên cửa sổ của một căn nhà,
+
+khẽ lay tấm rèm trắng để nắng có thể tràn vào.
+
+Ai cũng thích cơn gió nhỏ.
+
+Những bông hoa thích nó vì nó luôn đến đúng lúc.
+
+Những chú chim thích nó vì nó giúp những chuyến bay trở nên nhẹ nhàng.
+
+Còn những chiếc lá già thích nó
+
+vì mỗi lần nó ghé qua,
+
+chúng lại có dịp nhảy một điệu cuối cùng trước khi rời cành.
+
+Cơn gió cũng vui vì điều đó.
+
+Nó thích nhìn mọi thứ chuyển động khi mình đi qua.
+
+Vì thế, dù đôi khi đã rất muộn,
+
+nó vẫn cố ghé thêm một khu vườn,
+
+thêm một mái hiên,
+
+thêm một ô cửa sổ sáng đèn.
+
+Nó nghĩ rằng,
+
+chỉ cần mình còn có thể mang đến một chút dễ chịu cho ai đó,
+
+thì chuyến đi của mình vẫn chưa nên kết thúc.
+`),
+  },
+  {
+    label: "Một chiều rất dài",
+    paragraphs: passage(`
+Rồi một ngày, mùa hè đến.
+
+Nắng nóng hơn.
+
+Mặt hồ cũng thôi gợn sóng.
+
+Những bông hoa trong khu vườn bắt đầu cúi đầu vì khát.
+
+Cơn gió nhỏ đi qua từng luống hoa,
+
+cố gắng mang đến chút mát lành.
+
+Nó đi qua cánh đồng,
+
+rồi vượt qua con phố,
+
+rồi lại quay về khu vườn.
+
+Cả ngày hôm ấy,
+
+nó gần như không ngừng nghỉ.
+
+Đến chiều, khi đi ngang tiệm may cuối phố,
+
+cơn gió bỗng nghe thấy tiếng chuông thủy tinh.
+
+Nó dừng lại.
+
+Qua ô cửa sổ,
+
+người thợ may già đang ngồi bên chiếc bàn gỗ.
+
+Trên bàn có rất nhiều cuộn vải.
+
+Ông nhìn ra ngoài và mỉm cười.
+
+“Cháu vào nghỉ một chút không?”
+
+Cơn gió khẽ lay tấm rèm.
+
+Nó muốn vào lắm.
+
+Nhưng ở phía bên kia ngọn đồi,
+
+những bông hoa vẫn đang chờ một làn gió mát.
+
+Thế là nó lại đi.
+
+Người thợ may nhìn theo.
+
+Ông không gọi thêm lần nào nữa.
+
+Chỉ lặng lẽ để cửa tiệm mở.
+`),
+  },
+  {
+    label: "Đêm cơn gió không thể thổi",
+    paragraphs: passage(`
+Đêm hôm ấy, một cơn bão bất ngờ kéo đến.
+
+Mây đen phủ kín bầu trời.
+
+Mưa trút xuống khu vườn.
+
+Những cành cây nghiêng ngả,
+
+những bông hoa nhỏ co mình dưới những chiếc lá.
+
+Cơn gió nhỏ cố gắng chạy khắp khu vườn.
+
+Nó muốn đỡ lấy một cành hoa đang gãy.
+
+Muốn giữ lại chiếc tổ chim trên cây.
+
+Muốn che cho những mầm non vừa nhú khỏi mặt đất.
+
+Nhưng cơn bão quá lớn.
+
+Mỗi lần nó cố bay lên,
+
+một luồng gió mạnh lại đẩy nó ngược về phía sau.
+
+Nó cố thêm lần nữa.
+
+Rồi thêm lần nữa.
+
+Cho đến khi nó gần như chẳng thể chuyển động.
+
+Giữa tiếng mưa rơi,
+
+cơn gió nhìn thấy một bông hoa nhỏ đang nằm sát mặt đất.
+
+Đó là bông hoa nó vẫn thường ghé thăm mỗi sáng.
+
+Bông hoa khẽ rung lên.
+
+“Gió ơi…”
+
+Cơn gió cố tiến lại gần.
+
+Nhưng nó không thể.
+
+Lần đầu tiên trong đời,
+
+nó muốn làm một điều gì đó
+
+mà chẳng thể làm được.
+
+Nó nằm im bên gốc cây.
+
+Mưa vẫn rơi.
+
+Khu vườn tối đen.
+
+Và cơn gió nhỏ cảm thấy mình thật vô dụng.
+
+Nó đã đi qua biết bao nhiêu nơi,
+
+đã mang theo biết bao nhiêu điều dễ chịu,
+
+vậy mà đến lúc khu vườn cần mình nhất,
+
+nó lại chẳng thể giúp được gì.
+
+Nó khép mình lại.
+
+Không còn cố bay nữa.
+`),
+  },
+  {
+    label: "Cánh cửa để mở",
+    paragraphs: passage(`
+Không biết bao lâu sau,
+
+giữa màn mưa,
+
+cơn gió nghe thấy một tiếng chuông rất quen.
+
+Leng keng…
+
+Leng keng…
+
+Đó là tiếng chuông thủy tinh của tiệm may cuối phố.
+
+Người thợ may già đang đứng dưới mái hiên.
+
+Ông cầm một chiếc đèn nhỏ,
+
+tay còn lại giữ chặt cánh cửa đang bị gió bão đẩy vào.
+
+“Ở đây rồi,” ông gọi.
+
+“Vào đây nào.”
+
+Cơn gió nhỏ cố gắng nhấc mình lên.
+
+Nó bay được một đoạn,
+
+rồi lại rơi xuống.
+
+Người thợ may bước ra thêm vài bước,
+
+dùng hai bàn tay che chắn cho nó.
+
+Ông không hỏi chuyện gì đã xảy ra.
+
+Cũng không hỏi tại sao nó lại kiệt sức đến vậy.
+
+Ông chỉ nhẹ nhàng đưa nó vào trong.
+
+Căn tiệm ấm áp.
+
+Có một ấm trà đang tỏa hơi.
+
+Có chiếc ghế bành cạnh cửa sổ.
+
+Và có một tấm khăn mềm được đặt sẵn trên bàn.
+
+Người thợ may đóng bớt cửa sổ,
+
+để cơn gió không phải chống chọi với những luồng khí lạnh.
+
+Ông ngồi xuống bên cạnh.
+
+Một lúc lâu, cả hai không nói gì.
+
+Rồi cơn gió khẽ thì thầm:
+
+“Cháu xin lỗi…”
+
+Người thợ may ngẩng lên.
+
+“Vì chuyện gì?”
+
+“Cháu đã không thể giúp khu vườn.”
+
+Ông nhìn cơn gió nhỏ.
+
+“Có phải ngày nào cháu cũng đi qua rất nhiều nơi không?”
+
+Cơn gió gật đầu.
+
+“Có phải cháu thường cố ở lại thêm một chút, dù đã mệt?”
+
+Cơn gió lại gật đầu.
+
+Người thợ may mỉm cười.
+
+“Vậy đêm nay, cứ ở đây nhé. Khu vườn sẽ đợi được cháu.”
+
+Ông đứng dậy,
+
+lấy từ ngăn kéo một mảnh vải màu kem.
+
+Đó là mảnh vải ông đã giữ từ rất lâu,
+
+mềm như hơi ấm của nắng sớm.
+
+Ông bắt đầu may.
+
+Không vội vàng.
+
+Không đo đạc quá nhiều.
+
+Chỉ từng đường kim nhỏ,
+
+đều đặn và cẩn thận.
+
+Cơn gió nằm bên cửa sổ,
+
+nhìn ánh đèn vàng đổ xuống mặt bàn.
+
+Lần đầu tiên,
+
+nó không phải đi đâu cả.
+
+Không cần đánh thức ai.
+
+Không cần mang theo điều gì.
+
+Và cũng không cần cố gắng để trở nên hữu ích.
+
+Nó chỉ cần nằm yên ở đó.
+`),
+  },
+  {
+    label: "Chiếc áo màu nắng sớm",
+    paragraphs: passage(`
+Sáng hôm sau, cơn bão đã đi qua.
+
+Ánh nắng đầu tiên chạm vào cửa kính.
+
+Người thợ may đặt lên bàn một chiếc áo nhỏ.
+
+Chiếc áo có màu kem nhạt,
+
+được may từ loại vải mềm nhất trong tiệm.
+
+Nó không có nút áo,
+
+không có cổ áo,
+
+chỉ có một đường viền nhỏ được thêu bằng chỉ vàng.
+
+“Ông may cho cháu sao?”
+
+Cơn gió hỏi.
+
+Người thợ may gật đầu.
+
+“Để những hôm cháu mệt, có thể ghé đây.”
+
+Cơn gió khẽ chạm vào chiếc áo.
+
+Nó cảm nhận được hơi ấm của bàn tay người thợ,
+
+cảm nhận được mùi gỗ cũ,
+
+mùi trà còn vương trong căn phòng.
+
+“Cháu có thể mặc nó khi đi qua những nơi xa,” ông nói.
+
+“Hoặc chẳng cần đi đâu cả.”
+
+Cơn gió im lặng một lúc.
+
+Rồi nó khẽ bay lên.
+
+Chiếc áo lay động theo từng chuyển động nhỏ.
+
+Nó không làm cơn gió mạnh hơn.
+
+Cũng không khiến nó bay nhanh hơn.
+
+Nhưng thật lạ,
+
+cơn gió cảm thấy mình nhẹ nhõm.
+
+Trước khi rời tiệm,
+
+nó quay lại nhìn người thợ may.
+
+“Ngày mai cháu lại ghé nhé?”
+
+Người thợ may cười.
+
+“Cửa vẫn ở đây mà.”
+`),
+  },
+  {
+    label: "Lời kết",
+    paragraphs: passage(`
+Từ hôm ấy,
+
+cơn gió nhỏ vẫn đi qua những khu vườn,
+
+những mái hiên
+
+và những ô cửa sổ sáng đèn.
+
+Nó vẫn thích đánh thức những bông hoa,
+
+vẫn thích làm mặt hồ gợn sóng,
+
+vẫn thích mang hương thơm đi thật xa.
+
+Chỉ có một điều khác trước.
+
+Đôi khi, khi cảm thấy mệt,
+
+nó sẽ ghé tiệm may cuối phố.
+
+Chiếc chuông thủy tinh lại ngân lên.
+
+Cánh cửa lại được mở.
+
+Và người thợ may già vẫn ngồi bên khung cửa sổ,
+
+như thể ông đã biết trước rằng hôm nay sẽ có một vị khách nhỏ ghé thăm.
+
+Có những ngày,
+
+chúng ta cũng giống như cơn gió ấy.
+
+Đi qua rất nhiều nơi,
+
+mang theo rất nhiều điều tốt đẹp,
+
+luôn muốn dành cho những người xung quanh những gì dịu dàng nhất.
+
+Nhưng em biết không,
+
+không phải lúc nào em cũng cần mang đến niềm vui cho người khác.
+
+Đôi khi, em cũng cần được ai đó chở che.
+
+Em cũng có thể yếu lòng,
+
+có thể mệt mỏi,
+
+và vẫn được mọi người dịu dàng thương mến.
+
+Bởi đôi khi,
+
+em chỉ cần được ở bên những người thương mình,
+
+mà không phải cố gắng thêm điều gì.
+
+Vì có những lúc,
+
+điều em cần nhất chỉ là một vòng tay đủ ấm,
+
+và một người sẵn lòng ở lại.
+
+Vậy nên, nếu hôm nay em đã đi qua một ngày thật dài,
+
+hãy cho mình được nghỉ ngơi một chút nhé.
+
+Không cần vội vàng trở lại.
+
+Không cần phải cố gắng thêm.
+
+Cứ để mọi thứ chậm lại,
+
+như cách cơn gió nhỏ nằm bên khung cửa sổ,
+
+nghe tiếng chuông thủy tinh ngân lên trong một buổi sáng bình yên.
+
+Mong rằng ở đâu đó trong cuộc đời,
+
+em luôn có một nơi để trở về,
+
+một người để tựa vào,
+
+và một vòng tay đủ ấm để em biết rằng:
+
+Dù hôm nay em có thế nào, em vẫn luôn được thương yêu.
+
+Chúc em một buổi tối thật bình yên.
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -1175,7 +1664,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode04Script,
   },
-  upcoming(5, "tap-05", "Tiệm bán những ngày vui", "2026-12-03", "Một câu chuyện tưởng tượng có chút hài hước"),
+  {
+    number: 5,
+    slug: "tap-05-tiem-may-ao-cho-gio",
+    title: "Tiệm may áo cho gió",
+    tagline: "Câu chuyện về một cơn gió nhỏ, một ngày mệt mỏi, và một cánh cửa luôn sẵn lòng đón em trở về…",
+    airDate: "2026-12-03",
+    durationLabel: "9 phút 2 giây",
+    status: "published",
+    keyMessage: "Có những ngày, người luôn mang đến dịu dàng cho thế giới cũng cần một nơi để được chở che.",
+    poster: {
+      src: asset("/images/podcast/tap-05-tiem-may-ao-cho-gio.jpg"),
+      alt: "Poster tập 05: tiệm may bên khung cửa sổ lúc hoàng hôn, chiếc máy may cổ, ngọn đèn vàng, chuông gió thủy tinh và dải vải voan bay theo gió — Tiệm may áo cho gió",
+      width: 1086,
+      height: 1448,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-05-tiem-may-ao-cho-gio.mp3?v=2"),
+      durationSeconds: 542,
+    },
+    script: episode05Script,
+  },
   upcoming(6, "tap-06", "Thành phố lúc 7 giờ sáng", "2026-12-06", "Vẻ đẹp của những khởi đầu bình thường"),
   upcoming(7, "tap-07", "Khoảng cách và sự thấu hiểu", "2026-12-08", "Gần gũi không đồng nghĩa với kiểm soát"),
   upcoming(8, "tap-08", "Nếu cảm xúc có màu sắc", "2026-12-10", "Một câu chuyện sáng tạo về thế giới nội tâm"),
