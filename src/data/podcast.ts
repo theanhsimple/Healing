@@ -1680,7 +1680,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
       height: 1448,
     },
     audio: {
-      src: asset("/audio/podcast/tap-05-tiem-may-ao-cho-gio.mp3?v=2"),
+      src: asset("/audio/podcast/tap-05-tiem-may-ao-cho-gio.mp3?v=3"),
       durationSeconds: 542,
     },
     script: episode05Script,
