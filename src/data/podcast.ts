@@ -1551,6 +1551,273 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode06Script: ScriptSection[] = [
+  {
+    label: "Mở đầu",
+    paragraphs: passage(`
+Có bao giờ em tìm thấy một cuốn lịch cũ,
+
+rồi bất chợt nhận ra trong đó có rất nhiều điều mình từng hứa sẽ làm?
+
+Một cuộc gọi.
+
+Một chuyến về nhà.
+
+Một buổi chiều dành cho ai đó.
+
+Tất cả đều được ghi lại rất cẩn thận.
+
+Chỉ có điều…
+
+những lời hẹn ấy chưa bao giờ trở thành hiện thực.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+An tìm thấy cuốn lịch cũ vào một chiều chủ nhật.
+
+Cậu đang dọn lại chiếc bàn làm việc đã lâu không được sắp xếp.
+
+Giữa những tập giấy và vài cuốn sổ cũ, cuốn lịch nằm im dưới một chồng tài liệu.
+
+Bìa lịch đã hơi cong.
+
+Một vài trang giấy ngả màu vàng.
+
+An mở thử.
+
+Trang đầu tiên có một dòng chữ viết bằng mực xanh:
+
+“Cuối tuần này, về ăn cơm với mẹ.”
+
+Bên cạnh là một dấu gạch nhỏ.
+
+An nhớ ra hôm ấy mình đã có một buổi họp đột xuất.
+
+Cậu tự nhủ sẽ về vào tuần sau.
+
+An lật sang trang khác.
+
+“Gọi cho Nam. Lâu rồi chưa hỏi thăm.”
+
+Rồi một trang nữa.
+
+“Ghé lại quán cà phê cũ.”
+
+“Đưa mẹ đi mua cây mới.”
+
+“Dành một buổi chiều nghỉ ngơi.”
+
+Những dòng chữ nối tiếp nhau.
+
+Có những lời hẹn được chuyển từ tuần này sang tuần khác.
+
+Có những việc được viết lại đến lần thứ ba, thứ tư.
+
+An bật cười.
+
+Cậu không nhớ mình đã từng ghi nhiều điều đến thế.
+
+Nhưng càng lật, nụ cười trên môi An càng chậm lại.
+
+Ở gần cuối cuốn lịch, cậu nhìn thấy một dòng chữ khác.
+
+“Chiều thứ bảy, về ăn cơm với mẹ.”
+
+Phía dưới, bằng một nét chữ mềm và hơi nghiêng, có dòng ghi chú nhỏ:
+
+“Mẹ chờ con nhé.”
+
+An nhận ra đó là chữ của mẹ.
+
+Cậu ngồi yên rất lâu.
+
+An nhớ buổi chiều hôm ấy.
+
+Mẹ đã gọi điện hỏi cậu có về không.
+
+Cậu trả lời rằng công việc đang nhiều, chắc phải để tuần sau.
+
+Mẹ chỉ nói:
+
+“Ừ, vậy con làm việc đi. Khi nào rảnh thì về.”
+
+Rồi hai mẹ con kết thúc cuộc gọi.
+
+Chẳng có gì đặc biệt xảy ra hôm đó.
+
+Không có lời trách móc.
+
+Không có cuộc cãi vã.
+
+Chỉ là một cuộc gọi rất bình thường.
+
+Nhưng không hiểu sao, khi nhìn lại dòng chữ ấy, An bỗng thấy lòng mình chùng xuống.
+
+Cậu cầm điện thoại lên.
+
+Màn hình hiện tên mẹ trong danh bạ.
+
+Ngón tay An dừng lại một chút.
+
+Rồi cậu nhấn gọi.
+`),
+  },
+  {
+    label: "Một cuộc hẹn không để sau",
+    paragraphs: passage(`
+Đầu dây bên kia bắt máy sau vài hồi chuông.
+
+“An đấy à con?”
+
+“Vâng, mẹ đang làm gì đấy ạ?”
+
+“Mẹ đang nhặt rau. Sao hôm nay con gọi sớm thế?”
+
+An nhìn cuốn lịch đang mở trên bàn.
+
+“Cuối tuần này con về ăn cơm nhé.”
+
+Đầu dây bên kia im lặng một thoáng.
+
+Rồi mẹ cười.
+
+“Thế à? Vậy để mẹ đi chợ mua món con thích.”
+
+An cũng cười.
+
+“Không cần làm gì nhiều đâu mẹ. Cơm nhà như mọi khi là được rồi.”
+
+Cuộc gọi kết thúc chỉ sau vài phút.
+
+Nhưng An vẫn ngồi đó thêm một lúc.
+
+Ngoài cửa sổ, nắng chiều đang dần nhạt.
+
+Cậu nhìn lại cuốn lịch.
+
+Rồi khẽ khép nó lại.
+
+Chiều thứ bảy, An trở về nhà.
+
+Mẹ đang đứng trong bếp.
+
+Trên bàn là một đĩa cá kho, bát canh nóng và đĩa rau luộc.
+
+Mọi thứ quen thuộc đến mức An có cảm giác mình chưa từng rời đi lâu như vậy.
+
+Mẹ nhìn thấy cậu, vừa lau tay vừa hỏi:
+
+“Đi đường có mệt không con?”
+
+“Dạ không ạ.”
+
+“Thế dạo này công việc thế nào?”
+
+“Cũng bình thường mẹ ạ.”
+
+Hai mẹ con ngồi xuống ăn cơm.
+
+Mẹ kể chuyện hàng xóm mới trồng một giàn hoa.
+
+An kể chuyện ở công ty có một chú mèo thường xuyên nằm trước cửa.
+
+Những câu chuyện chẳng có gì đặc biệt.
+
+Thỉnh thoảng, mẹ lại gắp thêm thức ăn vào bát cậu.
+
+“Ăn đi con, dạo này trông gầy đấy.”
+
+An nhìn bát cơm.
+
+Rồi nhìn mẹ.
+
+Cậu chợt nhận ra đã lâu lắm rồi mình chưa có một bữa cơm như thế này.
+
+Không nhìn điện thoại.
+
+Không nghĩ đến công việc.
+
+Không phải vội vàng trở về trước một cuộc hẹn nào khác.
+
+Chỉ đơn giản là ngồi ăn cùng mẹ.
+
+Ăn xong, An phụ mẹ dọn bàn.
+
+Trước khi trở lại thành phố, cậu đứng ở cửa và nói:
+
+“Tuần sau con lại về nhé.”
+
+Mẹ cười.
+
+“Ừ, mẹ chờ.”
+`),
+  },
+  {
+    label: "Lời kết",
+    paragraphs: passage(`
+Tối hôm ấy, An mở lại cuốn lịch cũ.
+
+Cậu không xóa những lời hẹn đã bỏ lỡ.
+
+Cũng không cố gắng viết lại những ngày đã qua.
+
+An chỉ lấy một cây bút mới,
+
+mở đến trang của tuần tiếp theo
+
+và viết:
+
+“Chiều thứ bảy, về ăn cơm với mẹ.”
+
+Lần này, cậu không thêm chữ “để sau”.
+
+Có lẽ trong cuộc sống,
+
+chúng ta vẫn thường nghĩ rằng mình còn nhiều thời gian.
+
+Rằng một cuộc gọi có thể thực hiện vào ngày mai.
+
+Một lời hỏi thăm có thể để dành đến cuối tuần.
+
+Một cuộc gặp gỡ có thể chờ đến khi công việc bớt bận hơn.
+
+Nhưng đôi khi,
+
+điều đáng nhớ nhất lại nằm trong những ngày rất bình thường.
+
+Một bữa cơm còn nóng.
+
+Một người vẫn hỏi ta có mệt không.
+
+Một cánh cửa mở ra khi ta trở về.
+
+Nếu hôm nay em chợt nhớ đến ai đó,
+
+có lẽ em có thể dành cho họ một cuộc gọi.
+
+Hoặc một lời hỏi thăm.
+
+Đừng cần đợi đến một dịp thật đặc biệt.
+
+Bởi có những cuộc hẹn,
+
+chỉ cần mình thật sự muốn đến,
+
+là đã trở nên quý giá rồi.
+
+Chúc em luôn có những người để nhớ,
+
+những nơi để trở về,
+
+và những cuộc hẹn không còn phải viết mãi trong cuốn lịch.
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -1685,7 +1952,23 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode05Script,
   },
-  upcoming(6, "tap-06", "Thành phố lúc 7 giờ sáng", "2026-12-06", "Vẻ đẹp của những khởi đầu bình thường"),
+  {
+    number: 6,
+    slug: "tap-06-nhung-ngay-minh-da-bo-lo",
+    title: "Những ngày mình đã bỏ lỡ",
+    tagline: "Có những điều không cần đợi đến một dịp đặc biệt. Một cuộc gọi, một lời hỏi thăm hay một buổi gặp mặt đôi khi đã đủ quý giá.",
+    airDate: "2026-12-06",
+    durationLabel: "Khoảng 5 phút",
+    status: "published",
+    keyMessage: "Có những cuộc hẹn, chỉ cần mình thật sự muốn đến, là đã trở nên quý giá rồi.",
+    poster: {
+      src: asset("/images/podcast/tap-06-nhung-ngay-minh-da-bo-lo.jpg"),
+      alt: "Poster tập 06: cuốn lịch tháng 6 trên bàn gỗ trong nắng chiều, dòng chữ khoanh đỏ “Chiều thứ bảy về ăn cơm với mẹ” và mẩu giấy “Mẹ chờ con nhé”, bên tách trà và lọ hoa cúc nhỏ — Những ngày mình đã bỏ lỡ",
+      width: 1086,
+      height: 1448,
+    },
+    script: episode06Script,
+  },
   upcoming(7, "tap-07", "Khoảng cách và sự thấu hiểu", "2026-12-08", "Gần gũi không đồng nghĩa với kiểm soát"),
   upcoming(8, "tap-08", "Nếu cảm xúc có màu sắc", "2026-12-10", "Một câu chuyện sáng tạo về thế giới nội tâm"),
   upcoming(9, "tap-09", "Những nơi ta chưa từng đến", "2026-12-13", "Sự tò mò khiến cuộc sống luôn mới"),
