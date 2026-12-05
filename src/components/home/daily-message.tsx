@@ -25,6 +25,9 @@ const VIETNAMESE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽ
 
 const OPEN_DELAY_MS = 520;
 
+/** Where a shared postcard leads, whichever copy of the site (or local preview) made it. */
+const PUBLIC_HOME = "https://rabbittarot.io.vn/healing/";
+
 function messageFor(messages: PublicMessage[], dateKey: string) {
   return messages.filter((m) => m.date === dateKey).sort((a, b) => PRIORITY[a.contentType] - PRIORITY[b.contentType])[0];
 }
@@ -118,8 +121,8 @@ export function DailyMessage() {
     setMaking(true);
     setFailed(false);
     try {
-      // The QR code opens the home page of whichever copy of the site the reader is on, at the letter.
-      const link = `${window.location.origin}${asset("/")}#daily-message`;
+      // The QR code and the printed link always point at the public site, at the letter.
+      const link = `${PUBLIC_HOME}#daily-message`;
       const blob = await renderPostcardImage({ message, stampSrc: stampImage(message.category), link });
       const file = new File([blob], `little-postcard-${message.date}.png`, { type: "image/png" });
       if (request !== cardRequest.current) return;
