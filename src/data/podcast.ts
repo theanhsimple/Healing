@@ -1958,7 +1958,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
     title: "Những ngày mình đã bỏ lỡ",
     tagline: "Có những điều không cần đợi đến một dịp đặc biệt. Một cuộc gọi, một lời hỏi thăm hay một buổi gặp mặt đôi khi đã đủ quý giá.",
     airDate: "2026-12-06",
-    durationLabel: "Khoảng 5 phút",
+    durationLabel: "6 phút 18 giây",
     status: "published",
     keyMessage: "Có những cuộc hẹn, chỉ cần mình thật sự muốn đến, là đã trở nên quý giá rồi.",
     poster: {
@@ -1966,6 +1966,10 @@ export const podcastEpisodes: PodcastEpisode[] = [
       alt: "Poster tập 06: cuốn lịch tháng 6 trên bàn gỗ trong nắng chiều, dòng chữ khoanh đỏ “Chiều thứ bảy về ăn cơm với mẹ” và mẩu giấy “Mẹ chờ con nhé”, bên tách trà và lọ hoa cúc nhỏ — Những ngày mình đã bỏ lỡ",
       width: 1086,
       height: 1448,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-06-nhung-ngay-minh-da-bo-lo.mp3?v=1"),
+      durationSeconds: 378,
     },
     script: episode06Script,
   },
