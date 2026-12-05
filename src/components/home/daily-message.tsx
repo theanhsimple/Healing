@@ -60,7 +60,7 @@ export function DailyMessage() {
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
   // The letter as a picture to save or send: made on request, previewed, then shared.
-  const [card, setCard] = useState<{ url: string; file: File; canShare: boolean } | null>(null);
+  const [card, setCard] = useState<{ url: string; file: File; canShare: boolean; saveToPhotos: boolean } | null>(null);
   const [making, setMaking] = useState(false);
   const [failed, setFailed] = useState(false);
   const sendButton = useRef<HTMLButtonElement>(null);
@@ -128,7 +128,10 @@ export function DailyMessage() {
       if (request !== cardRequest.current) return;
       const url = URL.createObjectURL(blob);
       cardUrl.current = url;
-      setCard({ url, file, canShare: Boolean(navigator.canShare?.({ files: [file] })) });
+      const canShare = Boolean(navigator.canShare?.({ files: [file] }));
+      // iPhone/iPad save a downloaded file to the Files app, not Photos: there the share sheet's "Lưu hình ảnh" does it.
+      const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+      setCard({ url, file, canShare, saveToPhotos: canShare && apple });
     } catch {
       if (request === cardRequest.current) setFailed(true);
     } finally {
@@ -144,7 +147,7 @@ export function DailyMessage() {
   }
 
 
-  function saveCard() {
+  function downloadCard() {
     if (!card) return;
     const a = document.createElement("a");
     a.href = card.url;
@@ -160,8 +163,13 @@ export function DailyMessage() {
       await navigator.share({ files: [card.file], title: "Một tấm bưu thiếp từ Little Postcard" });
     } catch (error) {
       // dismissed share sheet: nothing to do; anything else: hand over the file instead
-      if ((error as DOMException)?.name !== "AbortError") saveCard();
+      if ((error as DOMException)?.name !== "AbortError") downloadCard();
     }
+  }
+
+  function saveCard() {
+    if (card?.saveToPhotos) void sendCard();
+    else downloadCard();
   }
 
   const [year, month, day] = (dateKey ?? "----").split("-");
@@ -248,8 +256,10 @@ export function DailyMessage() {
                     className="mx-auto mt-6 max-h-[52dvh] w-auto rounded-sm border border-border shadow-sm"
                   />
                   <p className="mt-4 text-xs leading-relaxed text-muted">
-                    Người nhận chỉ cần quét mã QR dưới tấm bưu thiếp để mở Little Postcard. Trên điện thoại, bạn cũng có
-                    thể nhấn giữ ảnh để lưu.
+                    Người nhận chỉ cần quét mã QR dưới tấm bưu thiếp để mở Little Postcard.{" "}
+                    {card.saveToPhotos
+                      ? "Bấm “Lưu ảnh” rồi chọn “Lưu hình ảnh” để cất vào ứng dụng Ảnh, hoặc nhấn giữ ảnh để lưu."
+                      : "Trên điện thoại, bạn cũng có thể nhấn giữ ảnh để lưu."}
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-accent/30 pt-5">
                     <button
