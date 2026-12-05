@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Dialog } from "radix-ui";
-import { Check, MailOpen, Send, X } from "lucide-react";
+import { ArrowLeft, Download, LoaderCircle, MailOpen, Send, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { asset } from "@/lib/asset";
 import { formatMessageDate, vietnamDateKey } from "@/lib/daily-messages/date";
 import type { PublicMessage } from "@/lib/daily-messages/library";
-import { CategoryIcon, PostcardStamp, Postmark } from "./postcard-stamp";
+import { renderPostcardImage } from "./postcard-image";
+import { CategoryIcon, PostcardStamp, Postmark, stampImage } from "./postcard-stamp";
 
 // The date is read in the browser: the site is prerendered, so the
 // server can't know "today".
@@ -55,7 +56,15 @@ export function DailyMessage() {
   const [opening, setOpening] = useState(false);
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [copied, setCopied] = useState(false);
+  // The letter as a picture to save or send: made on request, previewed, then shared.
+  const [card, setCard] = useState<{ url: string; file: File; canShare: boolean } | null>(null);
+  const [making, setMaking] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const sendButton = useRef<HTMLButtonElement>(null);
+  const refocusSend = useRef(false);
+  // Bumped when the dialog closes, so an image still being drawn is dropped instead of reopening as a stale preview.
+  const cardRequest = useRef(0);
+  const cardUrl = useRef<string | null>(null);
   const message = loaded && loaded.date === dateKey ? loaded.message : undefined;
 
   useEffect(() => {
@@ -74,6 +83,19 @@ export function DailyMessage() {
     };
   }, [dateKey]);
 
+  // Back from the preview: return focus to the button that opened it (after the dialog's own focus handling).
+  useEffect(() => {
+    if (!card && refocusSend.current) {
+      refocusSend.current = false;
+      sendButton.current?.focus();
+    }
+  }, [card]);
+
+  // Leaving the page with a preview open: release the image.
+  useEffect(() => () => {
+    if (cardUrl.current) URL.revokeObjectURL(cardUrl.current);
+  }, []);
+
   if (message === null) return null;
 
   function openLetter() {
@@ -90,21 +112,52 @@ export function DailyMessage() {
     );
   }
 
-  async function share() {
-    if (!message) return;
-    const parts = [message.title, message.message, message.closingLine].filter(Boolean);
-    const text = `${parts.join("\n\n")}\n\n— Thông điệp hôm nay từ Little Postcard`;
-    const url = window.location.origin + window.location.pathname;
+  async function makeCard() {
+    if (!message || making) return;
+    const request = ++cardRequest.current;
+    setMaking(true);
+    setFailed(false);
     try {
-      if (navigator.share) {
-        await navigator.share({ text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      // The QR code opens the home page of whichever copy of the site the reader is on, at the letter.
+      const link = `${window.location.origin}${asset("/")}#daily-message`;
+      const blob = await renderPostcardImage({ message, stampSrc: stampImage(message.category), link });
+      const file = new File([blob], `little-postcard-${message.date}.png`, { type: "image/png" });
+      if (request !== cardRequest.current) return;
+      const url = URL.createObjectURL(blob);
+      cardUrl.current = url;
+      setCard({ url, file, canShare: Boolean(navigator.canShare?.({ files: [file] })) });
     } catch {
-      // share sheet dismissed or clipboard blocked: nothing to do
+      if (request === cardRequest.current) setFailed(true);
+    } finally {
+      if (request === cardRequest.current) setMaking(false);
+    }
+  }
+
+  function closeCard({ refocus }: { refocus: boolean }) {
+    if (card) URL.revokeObjectURL(card.url);
+    cardUrl.current = null;
+    setCard(null);
+    refocusSend.current = refocus;
+  }
+
+
+  function saveCard() {
+    if (!card) return;
+    const a = document.createElement("a");
+    a.href = card.url;
+    a.download = card.file.name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  async function sendCard() {
+    if (!card) return;
+    try {
+      await navigator.share({ files: [card.file], title: "Một tấm bưu thiếp từ Little Postcard" });
+    } catch (error) {
+      // dismissed share sheet: nothing to do; anything else: hand over the file instead
+      if ((error as DOMException)?.name !== "AbortError") saveCard();
     }
   }
 
@@ -164,7 +217,13 @@ export function DailyMessage() {
           open={open}
           onOpenChange={(v) => {
             setOpen(v);
-            if (!v) setOpening(false);
+            if (!v) {
+              setOpening(false);
+              closeCard({ refocus: false });
+              cardRequest.current += 1;
+              setMaking(false);
+              setFailed(false);
+            }
           }}
         >
           <Dialog.Portal>
@@ -173,7 +232,56 @@ export function DailyMessage() {
               aria-describedby={undefined}
               className="letter-dialog postcard fixed top-1/2 left-1/2 z-50 max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6 pt-12 text-left outline-none sm:p-10 sm:pt-10"
             >
-              {message ? (
+              {message && card ? (
+                <div>
+                  <p className="eyebrow text-accent">Gửi lá thư này cho ai đó</p>
+                  <Dialog.Title className="mt-3 font-display text-display-sm font-medium italic text-accent">
+                    Tấm bưu thiếp của bạn
+                  </Dialog.Title>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a blob: URL made in the browser */}
+                  <img
+                    src={card.url}
+                    alt={`Tấm bưu thiếp “${message.title}”, kèm mã QR mở Little Postcard`}
+                    className="mx-auto mt-6 max-h-[52dvh] w-auto rounded-sm border border-border shadow-sm"
+                  />
+                  <p className="mt-4 text-xs leading-relaxed text-muted">
+                    Người nhận chỉ cần quét mã QR dưới tấm bưu thiếp để mở Little Postcard. Trên điện thoại, bạn cũng có
+                    thể nhấn giữ ảnh để lưu.
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-accent/30 pt-5">
+                    <button
+                      type="button"
+                      onClick={() => closeCard({ refocus: true })}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm text-muted transition-colors hover:bg-surface-secondary hover:text-foreground"
+                    >
+                      <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
+                      Quay lại lá thư
+                    </button>
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        onClick={saveCard}
+                        autoFocus={!card.canShare}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:bg-surface-secondary"
+                      >
+                        <Download aria-hidden className="size-4" strokeWidth={1.5} />
+                        Lưu ảnh
+                      </button>
+                      {card.canShare ? (
+                        <button
+                          type="button"
+                          onClick={sendCard}
+                          autoFocus
+                          className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                        >
+                          <Send aria-hidden className="size-4" strokeWidth={1.5} />
+                          Gửi ngay
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              ) : message ? (
                 <article data-message-id={message.id}>
                   <div aria-hidden className="pointer-events-none float-right -mt-6 -mr-2 ml-4 sm:-mt-4 sm:-mr-4">
                     <PostcardStamp category={message.category} number={day} size="lg" className="rotate-[3deg] max-sm:scale-[0.8] max-sm:origin-top-right" />
@@ -198,14 +306,16 @@ export function DailyMessage() {
 
                   <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-accent/30 pt-5">
                     <button
+                      ref={sendButton}
                       type="button"
-                      onClick={share}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm text-muted transition-colors hover:bg-surface-secondary hover:text-foreground"
+                      onClick={makeCard}
+                      aria-disabled={making}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm text-muted transition-colors hover:bg-surface-secondary hover:text-foreground aria-disabled:cursor-wait"
                     >
-                      {copied ? (
+                      {making ? (
                         <>
-                          <Check aria-hidden className="size-4 text-accent" strokeWidth={1.75} />
-                          Đã sao chép
+                          <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" strokeWidth={1.5} />
+                          Đang tạo tấm bưu thiếp…
                         </>
                       ) : (
                         <>
@@ -218,6 +328,9 @@ export function DailyMessage() {
                       Cất lá thư
                     </Dialog.Close>
                   </div>
+                  <p role="status" className={failed ? "mt-3 text-xs text-muted" : "sr-only"}>
+                    {failed ? "Chưa tạo được ảnh tấm bưu thiếp. Bạn thử lại nhé." : ""}
+                  </p>
                 </article>
               ) : null}
               <Dialog.Close

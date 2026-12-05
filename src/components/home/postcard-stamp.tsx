@@ -44,7 +44,7 @@ export function CategoryIcon({ category, className }: { category: string; classN
 }
 
 /** Category → hand-painted stamp illustration in public/images/stamps (generated with Higgsfield). */
-function stampImage(category: string) {
+export function stampImage(category: string) {
   const slug = category.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
   return asset(`/images/stamps/${slug in KNOWN ? slug : "a-quiet-mind"}.jpg`);
 }
