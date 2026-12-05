@@ -34,8 +34,9 @@ interface Fonts {
 function fontFamilies(): Fonts {
   const style = getComputedStyle(document.body);
   return {
-    serif: style.getPropertyValue("--font-cormorant").trim() || '"Times New Roman", serif',
-    sans: style.getPropertyValue("--font-inter").trim() || "system-ui, sans-serif",
+    // generic families last: if a web font fails to load, the card degrades to a like font, not the browser default
+    serif: `${style.getPropertyValue("--font-cormorant").trim() || '"Cormorant Garamond"'}, Georgia, serif`,
+    sans: `${style.getPropertyValue("--font-inter").trim() || "Inter"}, system-ui, -apple-system, "Segoe UI", sans-serif`,
   };
 }
 
@@ -333,7 +334,10 @@ export async function renderPostcardImage({
     `600 20px ${fonts.sans}`,
     `400 22px ${fonts.sans}`,
   ];
-  await Promise.all(fontsToLoad.map((f) => document.fonts.load(f, sample).catch(() => [])));
+  const loadFonts = () => Promise.all(fontsToLoad.map((f) => document.fonts.load(f, sample).catch(() => [])));
+  await loadFonts();
+  // one more try if a face is still missing (a dropped request on a weak connection)
+  if (!fontsToLoad.every((f) => document.fonts.check(f, sample))) await loadFonts();
   const [stamp, qr] = await Promise.all([
     loadImage(stampSrc),
     // loaded on demand: only needed once someone sends a letter
