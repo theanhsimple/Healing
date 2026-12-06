@@ -8,6 +8,8 @@ import { Finale } from "./finale";
 import { JourneyDashboard } from "./journey-dashboard";
 import { JourneyProvider, readNow, useJourney } from "./journey-context";
 import { JourneyTimeline } from "./journey-timeline";
+import { OwnerView } from "./owner-view";
+import type { CloudState } from "@/lib/game/cloud";
 
 const noop = () => () => {};
 
@@ -28,7 +30,16 @@ export function JourneyApp() {
 }
 
 function Journey() {
-  const { snapshot, state } = useJourney();
+  const { snapshot, state, cloud, readOnly } = useJourney();
+  if (readOnly) {
+    return (
+      <div className="flex flex-col gap-8 md:gap-10">
+        <JourneyDashboard />
+        <OwnerView />
+        <EmotionalJourney />
+      </div>
+    );
+  }
   const day20Done = state.progress["day-20"]?.status === "completed";
   return (
     <div className="flex flex-col gap-8 md:gap-10">
@@ -49,11 +60,22 @@ function Journey() {
 
       {snapshot.finaleVisible && !day20Done ? <Finale /> : null}
       <EmotionalJourney />
-      <p className="text-center text-xs text-muted">
-        Câu trả lời và cảm xúc được lưu riêng trên trình duyệt của thiết bị này, không gửi đi đâu cả.
+      <p role="status" className="text-center text-xs text-muted">
+        {saveNote(cloud)}
       </p>
     </div>
   );
+}
+
+function saveNote(cloud: CloudState) {
+  if (cloud.role === "player") {
+    if (cloud.status === "saving") return "Đang lưu…";
+    if (cloud.status === "offline") return "Đã lưu trên máy này. Khi có mạng sẽ tự lưu lên.";
+    return "Câu trả lời đã được lưu an toàn.";
+  }
+  if (cloud.status === "loading") return "Đang mở hành trình của bạn…";
+  if (cloud.status === "offline") return "Chưa kết nối được. Câu trả lời vẫn lưu trên máy này, sẽ tự lưu lên khi có mạng.";
+  return "Câu trả lời và cảm xúc được lưu riêng trên trình duyệt của thiết bị này.";
 }
 
 function JourneySkeleton() {

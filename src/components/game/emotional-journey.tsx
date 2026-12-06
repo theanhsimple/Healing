@@ -22,19 +22,19 @@ interface Series {
  * Every number comes from check-ins actually saved.
  */
 export function EmotionalJourney({ compact = false }: { compact?: boolean }) {
-  const { state, select } = useJourney();
+  const { state, select, readOnly } = useJourney();
   const [chapter, setChapter] = useState<number | null>(null);
 
   const series = useMemo<Series[]>(
     () => [
       {
         key: "me",
-        name: "Cảm xúc của bạn",
+        name: readOnly ? "Cảm xúc của cô ấy" : "Cảm xúc của bạn",
         color: "var(--series-me)",
         byDay: new Map(Object.values(state.checkins).map((c) => [c.day, c])),
       },
     ],
-    [state.checkins],
+    [state.checkins, readOnly],
   );
 
   const days = MISSIONS.filter((m) => chapter === null || m.chapter === chapter).map((m) => m.day);

@@ -18,6 +18,7 @@ import {
   type ScheduledMission,
 } from "@/lib/game/schedule";
 import { gameStore, type CheckinEntry, type GameState, type ProgressEntry } from "@/lib/game/local-store";
+import { cloudStore, startCloudSync, type CloudState } from "@/lib/game/cloud";
 import {
   cleanCheckin,
   cleanResponse,
@@ -30,6 +31,9 @@ export type Result = { ok: true } | { ok: false; error: string };
 
 interface JourneyContextValue {
   state: GameState;
+  cloud: CloudState;
+  /** The owner's link: her journey, read-only. */
+  readOnly: boolean;
   snapshot: JourneySnapshot;
   now: Date;
   selectedId: string | null;
@@ -71,7 +75,11 @@ function readNow(): Date {
 const loadedAt = typeof window !== "undefined" ? Date.now() : 0;
 
 export function JourneyProvider({ initialNow, children }: { initialNow: Date; children: React.ReactNode }) {
-  const state = useSyncExternalStore(gameStore.subscribe, gameStore.get, gameStore.getServer);
+  const local = useSyncExternalStore(gameStore.subscribe, gameStore.get, gameStore.getServer);
+  const cloud = useSyncExternalStore(cloudStore.subscribe, cloudStore.get, cloudStore.getServer);
+  useEffect(() => startCloudSync(), []);
+  const readOnly = cloud.role === "owner";
+  const state = readOnly && cloud.remote ? cloud.remote : local;
 
   // A ticking clock: when 22:00 passes, the next mission simply opens.
   const [now, setNow] = useState(initialNow);
@@ -121,6 +129,7 @@ export function JourneyProvider({ initialNow, children }: { initialNow: Date; ch
       return { mission };
     };
     const write = (fn: (s: GameState) => GameState): Result => {
+      if (cloudStore.get().role === "owner") return { ok: false, error: "Đây là link để xem, chỉ cô ấy mới trả lời được." };
       try {
         gameStore.update(fn);
         return { ok: true };
@@ -213,8 +222,8 @@ export function JourneyProvider({ initialNow, children }: { initialNow: Date; ch
   }, []);
 
   const value = useMemo(
-    () => ({ state, snapshot, now, selectedId, select, missionById, actions }),
-    [state, snapshot, now, selectedId, select, missionById, actions],
+    () => ({ state, cloud, readOnly, snapshot, now, selectedId, select, missionById, actions }),
+    [state, cloud, readOnly, snapshot, now, selectedId, select, missionById, actions],
   );
   return <JourneyContext value={value}>{children}</JourneyContext>;
 }
