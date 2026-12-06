@@ -10,6 +10,7 @@ export const routes = {
   },
   postcard: (slug: string) => `/postcard/${encodeURIComponent(slug)}`,
   podcast: "/podcast",
+  game: "/a-little-game-for-two",
   podcastEpisode: (slug: string) => `/podcast/${encodeURIComponent(slug)}`,
   search(q?: string) {
     const term = q?.trim();
