@@ -20,9 +20,10 @@ export default function LittleGamePage() {
             20 Days. 20 Little Moments. One Journey Together.
           </p>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-pretty">
-            20 ngày để hiểu nhau hơn, lắng nghe nhiều hơn và cùng lưu giữ những điều nhỏ bé. Mỗi tối lúc 22:00,
-            một điều nhỏ mới sẽ mở ra.
+            20 ngày với những câu hỏi nhỏ, câu chuyện đẹp và khoảng lặng dành riêng cho em. Để có lúc được chậm
+            lại, hiểu mình hơn và nhận ra rằng giữa những bộn bề, bản thân cũng xứng đáng được yêu thương.
           </p>
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-pretty">Một điều nhỏ sẽ mở ra vào 22:00 mỗi tối.</p>
           <p className="mt-5 text-sm text-muted">
             Ending: <span className="text-foreground">Christmas Eve · 24.12.2026</span>
           </p>
