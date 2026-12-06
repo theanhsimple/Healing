@@ -99,6 +99,14 @@ async function pull() {
   if (!code) return;
   const res = await rpc<Pulled>("little_game_pull", { p_code: code });
   if (!res) {
+    // A mistyped or cut-off code must not block her: forget it and play as her.
+    if (code !== PLAYER_CODE) {
+      try {
+        window.localStorage.removeItem(CODE_KEY);
+      } catch {}
+      code = PLAYER_CODE;
+      return pull();
+    }
     set({ role: "local", status: "denied" });
     return;
   }
