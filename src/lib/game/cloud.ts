@@ -10,8 +10,11 @@
  */
 import { gameStore, type GameState } from "./local-store";
 
-const URL_ = process.env.NEXT_PUBLIC_LITTLE_GAME_SUPABASE_URL ?? "";
-const ANON = process.env.NEXT_PUBLIC_LITTLE_GAME_SUPABASE_ANON_KEY ?? "";
+// Public values (the anon key is meant for browsers); the database functions check the code.
+const URL_ = process.env.NEXT_PUBLIC_LITTLE_GAME_SUPABASE_URL || "https://wlpjtgtmkkcovnhiklak.supabase.co";
+const ANON =
+  process.env.NEXT_PUBLIC_LITTLE_GAME_SUPABASE_ANON_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndscGp0Z3Rta2tjb3ZuaGlrbGFrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0Nzk4NjAsImV4cCI6MjExMTA1NTg2MH0.j-LrJ61fdDMz5diFR516wLO79LNDwzxVQwJb6ky_ePo";
 const CODE_KEY = "lp-little-game:code";
 
 export type Role = "local" | "player" | "owner";
