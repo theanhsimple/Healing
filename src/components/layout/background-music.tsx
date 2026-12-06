@@ -58,6 +58,13 @@ export function BackgroundMusic() {
     fadeFrame.current = requestAnimationFrame(step);
   }
 
+  function otherMediaPlaying() {
+    const audio = audioRef.current;
+    return [...document.querySelectorAll<HTMLMediaElement>("video, audio")].some(
+      (m) => m !== audio && !m.paused && !m.ended,
+    );
+  }
+
   function fadeIn() {
     const audio = audioRef.current;
     if (!audio) return Promise.resolve(false);
@@ -65,6 +72,13 @@ export function BackgroundMusic() {
     return audio
       .play()
       .then(() => {
+        // A podcast or video may have started while play() was pending: step aside.
+        if (otherMediaPlaying()) {
+          yieldedToMedia.current = true;
+          cancelAnimationFrame(fadeFrame.current);
+          audio.pause();
+          return true;
+        }
         fadeTo(VOLUME);
         return true;
       })
@@ -82,18 +96,17 @@ export function BackgroundMusic() {
     if (!audio) return;
     wanted.current = !isOff();
 
-    const otherMediaPlaying = () =>
-      [...document.querySelectorAll<HTMLMediaElement>("video, audio")].some(
-        (m) => m !== audio && !m.paused && !m.ended,
-      );
-
     // First interaction starts the music (the toggle handles its own click).
     const triggers = ["click", "keydown", "touchend"] as const;
     const onFirstInteraction = (event: Event) => {
       if (!wanted.current) return detach();
       if (buttonRef.current?.contains(event.target as Node)) return;
-      if (otherMediaPlaying()) return;
-      void fadeIn().then((started) => started && detach());
+      // Decide after the click has reached its target, so a Play button that
+      // starts a podcast or video wins instead of the music starting under it.
+      window.setTimeout(() => {
+        if (!wanted.current || otherMediaPlaying()) return;
+        void fadeIn().then((started) => started && detach());
+      }, 0);
     };
     const detach = () =>
       triggers.forEach((t) => document.removeEventListener(t, onFirstInteraction, true));
