@@ -6,7 +6,7 @@
  * way in is two database functions that check a secret code from the link:
  *   ?k=<her code>    plays, and every change is saved to Supabase
  *   ?k=<owner code>  views her journey, read-only
- * Without a code the game still works, saved on the device only.
+ * The plain link (no code) plays as her, since chat apps can drop "?k=".
  */
 import { gameStore, type GameState } from "./local-store";
 
@@ -16,6 +16,7 @@ const ANON =
   process.env.NEXT_PUBLIC_LITTLE_GAME_SUPABASE_ANON_KEY ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndscGp0Z3Rta2tjb3ZuaGlrbGFrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0Nzk4NjAsImV4cCI6MjExMTA1NTg2MH0.j-LrJ61fdDMz5diFR516wLO79LNDwzxVQwJb6ky_ePo";
 const CODE_KEY = "lp-little-game:code";
+const PLAYER_CODE = "em-gN8wJelQb3rI";
 
 export type Role = "local" | "player" | "owner";
 export type SyncStatus = "idle" | "loading" | "saving" | "saved" | "offline" | "denied";
@@ -55,9 +56,10 @@ function readCode(): string | null {
       window.localStorage.setItem(CODE_KEY, fromUrl);
       return fromUrl;
     }
-    return window.localStorage.getItem(CODE_KEY);
+    // Chat apps can drop "?k=", so the plain link plays as her too.
+    return window.localStorage.getItem(CODE_KEY) ?? PLAYER_CODE;
   } catch {
-    return null;
+    return PLAYER_CODE;
   }
 }
 
