@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { cn } from "cn";
 import { CHAPTERS, formatDay, getMission, MISSIONS } from "@/lib/game/missions";
 import { energyScoreLabel, MOOD_LABELS, moodLabel, moodScoreLabel } from "@/lib/game/emotions";
@@ -61,7 +61,19 @@ export function EmotionalJourney({ compact = false }: { compact?: boolean }) {
           onChange={(v) => setChapter(v === "all" ? null : Number(v))}
           options={[
             { value: "all", label: "Tất cả" },
-            ...CHAPTERS.map((c) => ({ value: String(c.number), label: `Chặng ${String(c.number).padStart(2, "0")}` })),
+            ...CHAPTERS.map((c) => {
+              const n = String(c.number).padStart(2, "0");
+              return {
+                value: String(c.number),
+                ariaLabel: `Chặng ${n}`,
+                label: (
+                  <>
+                    <span className="hidden sm:inline">Chặng </span>
+                    {n}
+                  </>
+                ),
+              };
+            }),
           ]}
         />
       </div>
@@ -93,21 +105,22 @@ function Segmented({
   label: string;
   value: string;
   onChange: (v: string) => void;
-  options: { value: string; label: string; disabled?: boolean; hint?: string }[];
+  options: { value: string; label: ReactNode; ariaLabel?: string; disabled?: boolean; hint?: string }[];
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="scrollbar-none flex gap-1 overflow-x-auto rounded-full bg-game-ivory p-1">
+    <div role="radiogroup" aria-label={label} className="grid w-full grid-cols-[1.5fr_repeat(4,1fr)] gap-1 rounded-full bg-game-ivory p-1 sm:inline-flex sm:w-auto">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           role="radio"
           aria-checked={value === o.value}
+          aria-label={o.ariaLabel}
           disabled={o.disabled}
           title={o.disabled ? o.hint : undefined}
           onClick={() => onChange(o.value)}
           className={cn(
-            "min-h-10 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40",
+            "min-h-10 min-w-0 rounded-full px-1 text-sm sm:shrink-0 sm:px-4 whitespace-nowrap transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40",
             value === o.value ? "bg-surface shadow-sm" : "text-muted hover:text-foreground",
           )}
         >
