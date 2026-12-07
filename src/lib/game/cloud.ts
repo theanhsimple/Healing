@@ -8,7 +8,7 @@
  *   ?k=<owner code>  views her journey, read-only
  * The plain link (no code) plays as her, since chat apps can drop "?k=".
  */
-import { gameStore, type GameState } from "./local-store";
+import { gameStore, type GameState, type ProgressEntry } from "./local-store";
 
 // Public values (the anon key is meant for browsers); the database functions check the code.
 const URL_ = process.env.NEXT_PUBLIC_LITTLE_GAME_SUPABASE_URL || "https://wlpjtgtmkkcovnhiklak.supabase.co";
@@ -76,16 +76,29 @@ async function rpc<T>(fn: string, body: unknown, keepalive = false): Promise<T> 
 
 type Pulled = { role: "player" | "owner"; state: GameState; updated_at: string } | null;
 
-/** Newest entry wins, per mission, so two devices never erase each other. */
+/**
+ * Merges two copies per mission so two devices never erase each other:
+ * a finished answer beats an unfinished one, an answer with content beats an
+ * empty one, otherwise the newest wins.
+ */
 export function mergeStates(a: GameState, b: GameState): GameState {
-  const pick = <T extends { updatedAt: string }>(x: Record<string, T>, y: Record<string, T>) => {
+  const pick = <T extends { updatedAt: string }>(
+    x: Record<string, T>,
+    y: Record<string, T>,
+    rank: (v: T) => number = () => 0,
+  ) => {
     const out: Record<string, T> = { ...x };
-    for (const [k, v] of Object.entries(y)) if (!out[k] || v.updatedAt > out[k].updatedAt) out[k] = v;
+    for (const [k, v] of Object.entries(y)) {
+      const cur = out[k];
+      if (!cur || rank(v) > rank(cur) || (rank(v) === rank(cur) && v.updatedAt > cur.updatedAt)) out[k] = v;
+    }
     return out;
   };
+  const progressRank = (p: ProgressEntry) =>
+    (p.status === "completed" ? 2 : 0) + (Object.keys(p.content ?? {}).length ? 1 : 0);
   return {
     version: 1,
-    progress: pick(a.progress ?? {}, b.progress ?? {}),
+    progress: pick(a.progress ?? {}, b.progress ?? {}, progressRank),
     checkins: pick(a.checkins ?? {}, b.checkins ?? {}),
   };
 }
