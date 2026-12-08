@@ -1818,6 +1818,149 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode07Script: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em có thích những chuyến đi đến một nơi mà mình chưa từng đặt chân tới không?
+
+Anh thì khá thích cảm giác thức dậy ở một thành phố xa lạ. Mở cửa sổ, nhìn ra một con đường chưa biết tên, rồi thong thả nghĩ xem hôm nay mình sẽ đi đâu.
+
+Câu chuyện tối nay cũng bắt đầu từ một chuyến đi như thế.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Căn nhà nhỏ nằm trên một sườn đồi, cách thị trấn chừng hai cây số.
+
+Cô đến đó vào một chiều cuối đông, mang theo một chiếc vali, vài bộ quần áo ấm và chẳng có kế hoạch gì đặc biệt cho ba ngày sắp tới.
+
+Bà chủ nhà đón cô bằng một tách trà nóng, đưa chìa khóa rồi dặn:
+
+“Phòng của cháu ở trên gác. À, nếu buồn thì trên bàn có thứ này hay lắm.”
+
+Đó là một cuốn sổ bìa nâu đã sờn cả bốn góc.
+
+Trang đầu tiên có một dòng chữ:
+
+Gửi người sẽ đến đây sau tôi.
+
+Cô tò mò lật từng trang.
+
+Ngày 12 tháng 3.
+
+Nếu bạn thích ăn sáng, hãy thử tiệm bánh ở cuối con dốc. Nhớ đến trước tám giờ. Bánh vừa ra lò ngon lắm.
+
+Ở một trang khác, ai đó vẽ một tấm bản đồ nguệch ngoạc dẫn đến gốc thông già phía sau nhà.
+
+Chỗ này ngắm hoàng hôn rất đẹp. Đừng quên mang áo khoác.
+
+Có cả một lời nhắn của một đứa trẻ:
+
+Ở đây có một con mèo màu vàng. Cháu gọi nó là Bánh Bao. Nếu cô chú gặp nó, nhớ chào nó giúp cháu nhé.
+
+Cô bật cười.
+
+Sáng hôm sau, thay vì tìm kiếm những địa điểm nổi tiếng trên điện thoại, cô quyết định đi theo những chỉ dẫn trong cuốn sổ.
+
+Tiệm bánh cuối con dốc vẫn còn đó.
+
+Khi cô đến, người thợ làm bánh vừa mang một khay bánh nóng ra khỏi lò. Cô mua hai chiếc, ngồi bên cửa kính, vừa ăn vừa nhìn những người dân trong thị trấn bắt đầu một ngày mới.
+
+Buổi chiều, cô tìm được gốc thông già.
+
+Tấm bản đồ vẽ sai mất một ngã rẽ, khiến cô phải đi vòng khá xa. Nhưng khi đến nơi, cả thung lũng đang nhuộm một màu vàng dịu.
+
+Cô lấy điện thoại chụp một tấm ảnh.
+
+Chợt nhớ đến người đã vẽ tấm bản đồ, cô thầm nghĩ giá mà có thể gửi bức ảnh này cho họ.
+
+Ngày cuối cùng, trời đổ mưa.
+
+Cô trở về căn nhà sớm hơn dự định. Trong lúc ngồi đọc tiếp cuốn sổ, một mảnh giấy nhỏ bất ngờ rơi ra từ giữa hai trang.
+
+Đó là một lá thư chưa có phong bì.
+
+Gửi người tình cờ tìm thấy lá thư này.
+
+Tôi đã đến đây một mình vào tháng Mười Một.
+
+Ngày mai là sinh nhật tôi. Ban đầu tôi định mua một chiếc bánh nhỏ, nhưng bà chủ nhà nhất quyết làm bánh cho tôi.
+
+Chúng tôi đã ăn tối cùng nhau. Bà kể về những vị khách từng ghé qua căn nhà này. Có người đến rồi quay lại nhiều lần. Có người chỉ ở một đêm.
+
+Tôi đã hứa năm sau sẽ trở lại.
+
+Không biết lúc bạn đọc được những dòng này, tôi đã thực hiện lời hứa ấy chưa.
+
+Bên dưới lá thư là hình một chiếc bánh sinh nhật với một ngọn nến nhỏ.
+
+Tối hôm ấy, trong lúc uống trà cùng bà chủ nhà, cô mang lá thư xuống hỏi.
+
+Bà nhìn nét chữ, rồi mỉm cười.
+
+“À, cô bé này.”
+
+Bà đứng dậy, mở chiếc tủ cạnh bếp và lấy ra một tấm ảnh.
+
+Trong ảnh, bà đang đứng bên cạnh một cô gái trẻ. Giữa hai người là chiếc bánh sinh nhật phủ đầy dâu tây.
+
+“Năm nào nó cũng về. Tháng trước vừa mới đến đây xong.”
+
+Bà nói, giọng đầy vui vẻ.
+
+“Giờ làm bánh sinh nhật cho bà còn giỏi hơn bà làm cho nó ngày trước.”
+
+Hai người ngồi xem thêm vài tấm ảnh. Ngoài hiên, mưa vẫn rơi đều trên những bậc thềm.
+
+Sáng hôm sau, trước khi rời đi, cô mở cuốn sổ bìa nâu và viết vào một trang mới.
+
+Gửi người sẽ đến đây sau tôi.
+
+Tiệm bánh cuối con dốc vẫn rất ngon.
+
+Gốc thông già vẫn là một nơi tuyệt đẹp để ngắm hoàng hôn, mặc dù tấm bản đồ hơi khó hiểu.
+
+Còn Bánh Bao thì béo hơn tôi tưởng rất nhiều.
+
+Cô dán thêm một tấm ảnh nhỏ chụp thung lũng vào buổi chiều hôm ấy.
+
+Rồi viết ở cuối trang:
+
+À, nếu tình cờ đến đây vào tháng Mười Hai, hãy hỏi bà chủ nhà về những chiếc bánh dâu.
+
+Bà có nhiều chuyện hay để kể lắm.
+
+Chiếc xe đón cô đã đến.
+
+Cô kéo vali ra cửa, ôm tạm biệt bà chủ nhà và vẫy tay chào chú mèo vàng đang nằm cuộn tròn dưới mái hiên.
+
+Trên căn gác nhỏ, cuốn sổ bìa nâu vẫn nằm bên cửa sổ.
+
+Có thêm một trang vừa được viết.
+
+Và ở đâu đó, có lẽ một người đang chuẩn bị cho chuyến đi của mình, chưa hề biết rằng tại một căn nhà nhỏ trên sườn đồi, đã có một lá thư chờ họ.
+`),
+  },
+  {
+    label: "Lời gửi cuối tập",
+    paragraphs: passage(`
+Em này,
+
+Anh khá thích ý nghĩ rằng ở đâu đó trên thế giới, vẫn có những con đường mình chưa từng đi qua, những món ăn mình chưa từng thử và những người mình chưa có dịp gặp gỡ.
+
+Biết đâu, trong một chuyến đi vào một ngày rất bình thường, em cũng sẽ mang về một câu chuyện nhỏ như thế.
+
+Còn tối nay, anh gửi em tấm bưu thiếp thứ bảy, từ một căn nhà nhỏ trên sườn đồi.
+
+Chúc em ngủ ngon và có những giấc mơ đẹp.
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -1973,7 +2116,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode06Script,
   },
-  upcoming(7, "tap-07", "Khoảng cách và sự thấu hiểu", "2026-12-08", "Gần gũi không đồng nghĩa với kiểm soát"),
+  {
+    number: 7,
+    slug: "tap-07-la-thu-gui-den-mot-ngay-chua-toi",
+    title: "Lá thư gửi đến một ngày chưa tới",
+    tagline: "Một căn nhà nhỏ trên sườn đồi, một cuốn sổ bìa nâu đầy lời nhắn của những người đến trước, và một lá thư đang chờ người đến sau.",
+    airDate: "2026-12-08",
+    durationLabel: "5 phút 44 giây",
+    status: "published",
+    keyMessage: "Biết đâu, trong một chuyến đi vào một ngày rất bình thường, em cũng sẽ mang về một câu chuyện nhỏ như thế.",
+    poster: {
+      src: asset("/images/podcast/tap-07-la-thu-gui-den-mot-ngay-chua-toi.jpg"),
+      alt: "Poster tập 07: bên khung cửa sổ nhìn ra thung lũng lúc hoàng hôn, chú mèo vàng ngủ trên chăn len, cuốn sổ bìa nâu ghi “Gửi người sẽ đến đây sau tôi…”, tách trà, miếng bánh dâu và tấm ảnh thung lũng — Lá thư gửi đến một ngày chưa tới",
+      width: 1199,
+      height: 1312,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-07-la-thu-gui-den-mot-ngay-chua-toi.mp3?v=1"),
+      durationSeconds: 344,
+    },
+    script: episode07Script,
+  },
   upcoming(8, "tap-08", "Nếu cảm xúc có màu sắc", "2026-12-10", "Một câu chuyện sáng tạo về thế giới nội tâm"),
   upcoming(9, "tap-09", "Những nơi ta chưa từng đến", "2026-12-13", "Sự tò mò khiến cuộc sống luôn mới"),
   upcoming(10, "tap-10", "Học cách không so sánh", "2026-12-15", "Mỗi người có một nhịp trưởng thành riêng"),
