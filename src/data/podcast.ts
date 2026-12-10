@@ -1961,6 +1961,155 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode08Script: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em có thích ngắm nhìn mọi người ở những nhà ga không?
+
+Anh khá thích những khoảnh khắc ở đó. Có người vừa chạy vừa kéo vali, có người đứng nhón chân tìm kiếm một gương mặt quen thuộc, cũng có người chưa kịp nói lời chào đã vội ôm lấy nhau.
+
+Ở một nhà ga nhỏ nọ, có một ông cụ luôn đến trước chuyến tàu chiều đúng mười phút.
+
+Điều thú vị là ông chẳng bao giờ lên tàu.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Quầy cà phê nằm ngay cạnh lối ra của nhà ga, có bốn chiếc bàn nhỏ và một ô cửa kính nhìn thẳng ra sân ga.
+
+Cô gái mới tiếp quản quầy được gần một tháng. Công việc khá nhàn vào buổi chiều, vậy nên cô dần nhớ được những vị khách thường xuyên ghé qua.
+
+Trong số đó có một ông cụ tóc bạc, lúc nào cũng đeo chiếc đồng hồ dây da đã cũ.
+
+Cứ bốn giờ năm mươi, ông lại xuất hiện.
+
+“Một cà phê đen nhé cháu. Ít đường thôi.”
+
+Ông thường chọn chiếc bàn cạnh cửa kính, uống vài ngụm cà phê rồi đứng dậy khi nghe tiếng thông báo tàu sắp đến.
+
+Chừng mười phút sau, ông quay lại, uống nốt phần cà phê còn lại rồi ra về.
+
+Một chiều, cô không nhịn được tò mò.
+
+“Bác ra ga mỗi ngày thế này là đợi ai ạ?”
+
+Ông nhìn đồng hồ.
+
+“Hôm nay à? Một cô bé mười hai tuổi.”
+
+Thấy vẻ mặt ngơ ngác của cô, ông bật cười.
+
+“Con gái nhà hàng xóm. Lần đầu đi tàu một mình, mẹ nó nhờ bác ra đón.”
+
+Vừa lúc ấy, tiếng còi tàu vang lên.
+
+Qua ô cửa kính, cô nhìn thấy ông đứng cạnh lối ra, tay giơ một tấm bìa có ghi tên cô bé bằng những nét chữ rất to.
+
+Chẳng mấy chốc, một cô bé đeo chiếc ba lô màu vàng chạy về phía ông.
+
+Hai người vừa đi vừa nói chuyện. Cô bé hào hứng kể điều gì đó, còn ông thì xách giúp chiếc túi lớn hơn cả người nó.
+
+Hóa ra ông từng làm việc ở nhà ga này hơn ba mươi năm.
+
+Từ ngày nghỉ hưu, ông vẫn giữ thói quen ghé qua mỗi chiều. Người dân trong thị trấn biết chuyện, thỉnh thoảng lại nhờ ông đón hộ một người thân từ xa đến.
+
+Có hôm là một cậu sinh viên về thăm nhà.
+
+Có hôm là một bà cụ mang theo hai túi hành lý lớn.
+
+Những ngày chẳng có ai nhờ đón, ông đứng nói chuyện với mấy người đồng nghiệp cũ, hoặc chỉ đường cho những vị khách lần đầu đến thị trấn.
+
+Dần dần, cô gái cũng quen với sự có mặt của ông.
+
+Có hôm vừa nhìn thấy ông từ xa, cô đã bắt đầu pha cà phê.
+
+Ông thường mang theo vài câu chuyện nhỏ. Chuyện một vị khách ngủ quên đi quá ga, chuyện chiếc vali bị cầm nhầm, hay chuyện hai người yêu nhau đứng đợi ở hai đầu sân ga mà chẳng ai chịu gọi điện.
+
+Ông kể chuyện rất có duyên.
+
+Quầy cà phê những buổi chiều vì thế cũng bớt buồn hơn.
+
+Rồi một ngày tháng Mười Hai, ông đến sớm hơn thường lệ.
+
+Hôm ấy ông mặc một chiếc áo khoác mới, tóc chải gọn gàng. Trên tay còn có một bó hoa nhỏ được gói bằng giấy nâu.
+
+Cô gái nhìn ông, cười trêu:
+
+“Ôi, hôm nay bác đón ai mà đẹp trai thế?”
+
+Ông đặt bó hoa lên bàn, chỉnh lại cổ áo.
+
+“Bà nhà bác. Đi thăm cháu hai tuần rồi, hôm nay mới về.”
+
+“Có hai tuần mà bác nhớ thế cơ à?”
+
+Ông cười, đưa mắt nhìn ra sân ga.
+
+“Ở nhà một mình, nấu cơm cứ thừa đúng một bát.”
+
+Hôm ấy, ông chẳng uống được mấy ngụm cà phê.
+
+Vừa nghe tiếng tàu, ông đã cầm bó hoa bước ra ngoài.
+
+Một lát sau, giữa dòng người đang đi về phía cửa ga, một bà cụ xuất hiện với chiếc vali nhỏ màu xanh.
+
+Vừa trông thấy ông, bà đã bật cười.
+
+“Cái ông này! Lại mua hoa làm gì cho tốn tiền.”
+
+Ông đưa bó hoa cho bà, rồi cúi xuống đỡ lấy chiếc vali.
+
+“Thế bà có thích không?”
+
+Bà chẳng trả lời, chỉ đưa bó hoa lên ngửi rồi cười.
+
+Hai người đi ngang qua cửa kính của quầy cà phê. Ông còn nhớ quay lại vẫy tay chào cô gái.
+
+Chiều hôm sau, đúng bốn giờ năm mươi, ông lại xuất hiện.
+
+Lần này có bà đi cùng.
+
+Cô gái đặt lên bàn hai tách cà phê.
+
+Ông hơi ngạc nhiên.
+
+“Ơ, hôm nay cháu pha thừa à?”
+
+Cô cười.
+
+“Cháu đoán hôm nay bác có khách.”
+
+Bà cụ kéo ghế ngồi xuống bên cạnh ông.
+
+Ngoài cửa kính, chuyến tàu chiều vừa từ từ tiến vào sân ga.
+
+Hai người vẫn ngồi đó, chậm rãi uống cà phê.
+
+Hôm nay, họ chẳng phải đợi ai nữa.
+`),
+  },
+  {
+    label: "Lời gửi cuối tập",
+    paragraphs: passage(`
+Em này,
+
+Anh rất thích hình ảnh hai tách cà phê ở cuối câu chuyện.
+
+Một buổi chiều bình thường, có người ngồi bên cạnh, thong thả kể cho nhau nghe những chuyện đã xảy ra trong ngày.
+
+Anh nghĩ đó sẽ là một buổi chiều rất dễ thương.
+
+Còn tối nay, anh gửi em tấm bưu thiếp thứ tám, từ một nhà ga nhỏ vào những ngày tháng Mười Hai.
+
+Chúc em ngủ ngon.
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -2137,7 +2286,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode07Script,
   },
-  upcoming(8, "tap-08", "Nếu cảm xúc có màu sắc", "2026-12-10", "Một câu chuyện sáng tạo về thế giới nội tâm"),
+  {
+    number: 8,
+    slug: "tap-08-nguoi-den-som-muoi-phut",
+    title: "Người đến sớm mười phút",
+    tagline: "Một quầy cà phê cạnh sân ga, một ông cụ luôn đến trước chuyến tàu chiều đúng mười phút, và một buổi chiều chẳng còn phải đợi ai.",
+    airDate: "2026-12-10",
+    durationLabel: "5 phút 32 giây",
+    status: "published",
+    keyMessage: "Một buổi chiều bình thường, có người ngồi bên cạnh, thong thả kể cho nhau nghe những chuyện đã xảy ra trong ngày.",
+    poster: {
+      src: asset("/images/podcast/tap-08-nguoi-den-som-muoi-phut.jpg"),
+      alt: "Poster tập 08: hai ông bà cụ ngồi bên bàn gỗ tròn trong quầy cà phê cạnh sân ga, hai tách cà phê bốc khói và bó hoa gói giấy nâu, ngoài cửa kính chuyến tàu chiều đang vào ga — Người đến sớm mười phút",
+      width: 1122,
+      height: 1402,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-08-nguoi-den-som-muoi-phut.mp3?v=1"),
+      durationSeconds: 332,
+    },
+    script: episode08Script,
+  },
   upcoming(9, "tap-09", "Những nơi ta chưa từng đến", "2026-12-13", "Sự tò mò khiến cuộc sống luôn mới"),
   upcoming(10, "tap-10", "Học cách không so sánh", "2026-12-15", "Mỗi người có một nhịp trưởng thành riêng"),
   upcoming(11, "tap-11", "Cuộc đời của một chiếc lá", "2026-12-17", "Một góc nhìn khác về thay đổi"),
