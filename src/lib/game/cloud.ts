@@ -45,6 +45,8 @@ export const cloudStore = {
 };
 
 export function cloudConfigured() {
+  // Preview builds (GitHub Pages) set this so testing never touches her real answers.
+  if (process.env.NEXT_PUBLIC_LITTLE_GAME_SYNC === "off") return false;
   return Boolean(URL_ && ANON);
 }
 

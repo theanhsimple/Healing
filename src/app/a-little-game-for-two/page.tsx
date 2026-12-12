@@ -12,29 +12,26 @@ export const metadata: Metadata = {
 export default function LittleGamePage() {
   return (
     <main id="main" tabIndex={-1} className="game-light flex-1 bg-game-ivory outline-none">
-      <Container className="grid items-center gap-10 pt-10 pb-12 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20 lg:pb-20">
+      <Container className="grid items-center gap-8 pt-8 pb-6 md:pt-14 md:pb-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20 lg:pb-16">
         <div className="animate-on-load">
-          <p className="eyebrow text-accent">Little Postcard · Interactive Experience</p>
-          <h1 className="mt-4 font-display text-display-xl font-medium text-balance">A Little Game for Two</h1>
-          <p className="mt-3 font-display text-xl italic text-muted md:text-2xl">
-            20 Days. 20 Little Moments. One Journey Together.
-          </p>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-pretty">
+          <h1 className="font-display text-display-lg font-medium text-balance md:text-display-xl">A Little Game for Two</h1>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-pretty">
             20 ngày với những câu hỏi nhỏ, câu chuyện đẹp và khoảng lặng dành riêng cho em. Để có lúc được chậm
             lại, hiểu mình hơn và nhận ra rằng giữa những bộn bề, bản thân cũng xứng đáng được yêu thương.
           </p>
-          <p className="mt-3 max-w-lg text-base leading-relaxed text-pretty">Một điều nhỏ sẽ mở ra vào 22:00 mỗi tối.</p>
-          <p className="mt-5 text-sm text-muted">
-            Ending: <span className="text-foreground">Christmas Eve · 24.12.2026</span>
-          </p>
-          <a
-            href="#daily-mission"
-            className="mt-8 inline-flex h-12 items-center rounded-sm bg-foreground px-6 text-[0.9375rem] font-medium text-surface transition-colors hover:bg-foreground/85"
-          >
-            Mở nhiệm vụ hôm nay
-          </a>
+          <ul className="mt-5 flex max-w-lg flex-col gap-2 text-sm text-muted">
+            <li className="flex gap-2.5">
+              <span aria-hidden className="text-accent">✦</span>Một điều nhỏ sẽ mở ra vào 22:00 mỗi tối.
+            </li>
+            <li className="flex gap-2.5">
+              <span aria-hidden className="text-accent">✦</span>Trả lời theo cách em thích: viết vài chữ, chọn emoji hay gửi một bài hát.
+            </li>
+            <li className="flex gap-2.5">
+              <span aria-hidden className="text-accent">✦</span>Lỡ ngày nào cũng không sao, em làm bù lúc nào cũng được.
+            </li>
+          </ul>
         </div>
-        <div className="animate-on-load overflow-hidden rounded-3xl shadow-[0_24px_48px_-28px_rgb(41_40_36/0.35)] [animation-delay:120ms]">
+        <div className="animate-on-load hidden overflow-hidden rounded-3xl shadow-[0_24px_48px_-28px_rgb(41_40_36/0.35)] [animation-delay:120ms] lg:block">
           <HeroIllustration className="block h-auto w-full" />
         </div>
       </Container>

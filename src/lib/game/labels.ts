@@ -5,16 +5,16 @@ export type StatusTone = "done" | "active" | "catchup" | "today" | "locked" | "s
 
 /** One human label per mission state, from the player's point of view. */
 export function missionState(m: ScheduledMission): { label: string; tone: StatusTone } {
-  if (m.status === "completed") return { label: "Đã hoàn thành", tone: "done" };
+  if (m.status === "completed") return { label: "Đã làm", tone: "done" };
   if (m.status === "skipped") return { label: "Đã bỏ qua", tone: "skipped" };
   if (m.availability === "locked") {
     return m.isToday
       ? { label: "Mở lúc 22:00 tối nay", tone: "locked" }
-      : { label: `Mở lúc 22:00 · ${shortDate(m.date)}`, tone: "locked" };
+      : { label: `Mở ${shortDate(m.date)}`, tone: "locked" };
   }
-  if (m.isCatchUp) return { label: m.status === "in_progress" ? "Chơi bù · đang làm" : "Chơi bù", tone: "catchup" };
-  if (m.status === "in_progress") return { label: "Đang làm", tone: "active" };
-  return { label: m.isToday ? "Hôm nay" : "Đang chờ", tone: "today" };
+  if (m.status === "in_progress") return { label: "Đang làm dở", tone: "active" };
+  if (m.isCatchUp) return { label: "Chưa làm", tone: "catchup" };
+  return { label: m.isToday ? "Hôm nay" : "Chưa làm", tone: "today" };
 }
 
 export const TONE_CLASS: Record<StatusTone, string> = {

@@ -41,29 +41,44 @@ function Journey() {
     );
   }
   const day20Done = state.progress["day-20"]?.status === "completed";
+  const hasCheckins = Object.keys(state.checkins).length > 0;
   return (
-    <div className="flex flex-col gap-8 md:gap-10">
+    <div className="mx-auto flex max-w-2xl flex-col gap-6 md:gap-8">
       <JourneyDashboard />
       {snapshot.finaleVisible && day20Done ? <Finale /> : null}
-
-      <div className="grid gap-8 lg:grid-cols-[minmax(18rem,22rem)_1fr] lg:gap-10">
-        <div className="order-2 lg:order-1">
-          <div className="lg:sticky lg:top-[calc(var(--header-height)+24px)] lg:max-h-[calc(100dvh-var(--header-height)-48px)] lg:overflow-y-auto lg:pr-2">
-            <JourneyTimeline />
-          </div>
-        </div>
-        <div className="order-1 flex min-w-0 flex-col gap-6 lg:order-2">
-          <CatchUpPanel />
-          <DailyMission />
-        </div>
-      </div>
-
+      <DailyMission />
+      <CatchUpPanel />
       {snapshot.finaleVisible && !day20Done ? <Finale /> : null}
-      <EmotionalJourney />
+
+      <Fold title="Xem cả 20 ngày" hint="Chạm vào một ngày để mở lại câu hỏi và câu trả lời của em.">
+        <JourneyTimeline />
+      </Fold>
+      {hasCheckins ? (
+        <Fold title="Cảm xúc của em qua các ngày">
+          <EmotionalJourney compact />
+        </Fold>
+      ) : null}
+
       <p role="status" className="text-center text-xs text-muted">
         {saveNote(cloud)}
       </p>
     </div>
+  );
+}
+
+/** A quiet section that stays closed until she wants it. */
+function Fold({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <details className="group rounded-2xl bg-surface shadow-[0_1px_2px_rgb(41_40_36/0.04),0_8px_24px_-12px_rgb(41_40_36/0.12)]">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 md:px-6 [&::-webkit-details-marker]:hidden">
+        <span className="font-display text-xl">{title}</span>
+        <span aria-hidden className="text-xl text-muted transition-transform duration-300 group-open:rotate-45">+</span>
+      </summary>
+      <div className="px-3 pb-5 md:px-4">
+        {hint ? <p className="px-2 pb-3 text-sm text-muted">{hint}</p> : null}
+        {children}
+      </div>
+    </details>
   );
 }
 

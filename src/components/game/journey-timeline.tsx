@@ -12,8 +12,8 @@ export function JourneyTimeline() {
 
   return (
     <nav id="timeline" aria-labelledby="timeline-title" className="scroll-mt-(--header-height)">
-      <h2 id="timeline-title" className="eyebrow text-muted">Journey Timeline</h2>
-      <ol className="mt-4 flex flex-col gap-6">
+      <h2 id="timeline-title" className="sr-only">Cả 20 ngày</h2>
+      <ol className="flex flex-col gap-6">
         {CHAPTERS.map((chapter) => (
           <li key={chapter.id}>
             <p className="font-display text-lg leading-tight">
