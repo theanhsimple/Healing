@@ -100,8 +100,14 @@ export function JourneyProvider({ initialNow, children }: { initialNow: Date; ch
   const snapshot = useMemo(() => computeJourney(now, statuses), [now, statuses]);
 
   // Pin the card that opened first so finishing it shows the check-in, not the next card.
-  const [chosen, setChosen] = useState<string | null>(() => snapshot.primary ?? snapshot.upNext);
-  const selectedId = chosen ?? snapshot.primary ?? snapshot.upNext;
+  // Today's question comes first; missed days wait in the list below it.
+  const preferred = useMemo(() => {
+    const today = snapshot.missions.find((m) => m.isToday && m.availability === "open");
+    if (today && (today.status === "pending" || today.status === "in_progress")) return today.id;
+    return snapshot.primary ?? snapshot.upNext;
+  }, [snapshot]);
+  const [chosen, setChosen] = useState<string | null>(() => preferred);
+  const selectedId = chosen ?? preferred;
 
   const select = useCallback((missionId: string, opts?: { scroll?: boolean }) => {
     setChosen(missionId);

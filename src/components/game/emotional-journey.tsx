@@ -46,12 +46,12 @@ export function EmotionalJourney({ compact = false }: { compact?: boolean }) {
     <section aria-labelledby="emotional-journey-title" className={cn("flex flex-col gap-6", !compact && "rounded-2xl bg-surface p-5 md:p-8")}>
       {!compact ? (
         <div>
-          <p className="eyebrow text-muted">Emotion Dashboard</p>
-          <h2 id="emotional-journey-title" className="mt-2 font-display text-display-md font-medium">Our Emotional Journey</h2>
-          <p className="mt-1 font-display text-lg italic text-muted">Every feeling has its own place.</p>
+          
+          <h2 id="emotional-journey-title" className="font-display text-display-md font-medium">Cảm xúc qua các ngày</h2>
+          
         </div>
       ) : (
-        <h3 id="emotional-journey-title" className="sr-only">Our Emotional Journey</h3>
+        <h3 id="emotional-journey-title" className="sr-only">Cảm xúc qua các ngày</h3>
       )}
 
       <div className="flex">
@@ -80,8 +80,8 @@ export function EmotionalJourney({ compact = false }: { compact?: boolean }) {
 
       {hasData ? (
         <>
-          <ChartBlock title="Mood Journey" metric="mood" series={series} days={days} onOpen={openMission} />
-          <ChartBlock title="Energy Journey" metric="energy" series={series} days={days} onOpen={openMission} />
+          <ChartBlock title="Tâm trạng" metric="mood" series={series} days={days} onOpen={openMission} />
+          <ChartBlock title="Năng lượng" metric="energy" series={series} days={days} onOpen={openMission} />
           <MoodLandscape series={series} days={days} />
         </>
       ) : (
@@ -280,7 +280,7 @@ function MoodLandscape({ series, days }: { series: Series[]; days: number[] }) {
 
   return (
     <figure className="flex flex-col gap-3">
-      <figcaption className="font-display text-xl">Mood Landscape</figcaption>
+      <figcaption className="font-display text-xl">Những cảm xúc hay gặp</figcaption>
       <ul className="flex flex-col gap-2.5">
         {counts.map((c) => (
           <li key={c.id} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-3 text-sm">

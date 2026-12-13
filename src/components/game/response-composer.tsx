@@ -75,13 +75,11 @@ export function ResponseComposer({
   const modes = modesFor(mission);
   const [mode, setMode] = useState<SimpleMode>(modes[0]);
   const [draft, setDraft] = useState<Draft>(() => draftFrom(content));
-  const [savedNote, setSavedNote] = useState<string | null>(null);
   const [confirmSkip, setConfirmSkip] = useState(false);
   const save = useAction();
   const { actions } = useJourney();
 
   const update = (patch: Partial<Draft>) => {
-    setSavedNote(null);
     setDraft((d) => ({ ...d, ...patch }));
   };
 
@@ -95,7 +93,8 @@ export function ResponseComposer({
   const busy = save.pending;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted">Em muốn trả lời bằng:</p>
       <div role="tablist" aria-label="Cách trả lời" className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {modes.map((m) => {
           const meta = MODE_META[m];
@@ -127,18 +126,20 @@ export function ResponseComposer({
       <div role="tabpanel" id={`panel-${mission.id}`} aria-labelledby={`tab-${mission.id}-${mode}`} className="min-h-28">
         {mode === "text" ? (
           <label className="flex flex-col gap-2">
-            <span className="text-sm text-muted">Viết vài dòng, ngắn thôi cũng được.</span>
+            <span className="sr-only">Câu trả lời của em</span>
             <textarea
               value={draft.text}
               onChange={(e) => update({ text: e.target.value })}
               maxLength={LIMITS.text}
               rows={4}
               className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base leading-relaxed outline-none transition-colors focus:border-foreground/50"
-              placeholder="Điều mình muốn kể…"
+              placeholder="Viết vài dòng, ngắn thôi cũng được…"
             />
-            <span className="self-end text-xs text-muted tabular-nums">
-              {draft.text.length}/{LIMITS.text}
-            </span>
+            {draft.text.length > LIMITS.text * 0.8 ? (
+              <span className="self-end text-xs text-muted tabular-nums">
+                {draft.text.length}/{LIMITS.text}
+              </span>
+            ) : null}
           </label>
         ) : null}
 
@@ -183,11 +184,11 @@ export function ResponseComposer({
         ) : null}
       </div>
 
-      <p aria-live="polite" className="min-h-5 text-sm">
-        {save.error ? <span className="text-destructive">{save.error}</span> : savedNote ? <span className="text-muted">{savedNote}</span> : null}
+      <p aria-live="polite" className="text-sm empty:hidden">
+        {save.error ? <span className="text-destructive">{save.error}</span> : null}
       </p>
 
-      <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center">
         <Button
           type="button"
           size="lg"
@@ -196,52 +197,50 @@ export function ResponseComposer({
             save.run(() => actions.save(mission.id, toInput(draft), "complete"), () => onCompleted())
           }
         >
-          {completed ? "Lưu thay đổi" : "Hoàn thành nhiệm vụ"}
+          {completed ? "Lưu thay đổi" : "Gửi câu trả lời"}
         </Button>
-        {!completed ? (
-          <Button
-            type="button"
-            size="lg"
-            variant="outline"
-            disabled={busy}
-            onClick={() =>
-              save.run(() => actions.save(mission.id, toInput(draft), "save"), () => setSavedNote("Đã lưu. Bạn có thể quay lại bất cứ lúc nào."))
-            }
-          >
-            Lưu câu trả lời
-          </Button>
-        ) : null}
         {onCancelEdit ? (
           <Button type="button" size="lg" variant="ghost" disabled={busy} onClick={onCancelEdit}>
             Huỷ
           </Button>
         ) : (
-          <Button type="button" size="lg" variant="ghost" disabled={busy} onClick={onLater}>
+          <Button
+            type="button"
+            size="lg"
+            variant="ghost"
+            disabled={busy}
+            onClick={() => {
+              // Keep what she has written so far, then move on.
+              if (Object.values(filled).some(Boolean)) {
+                save.run(() => actions.save(mission.id, toInput(draft), "save"), onLater);
+              } else onLater();
+            }}
+          >
             Để sau
           </Button>
         )}
-        {!completed ? (
-          confirmSkip ? (
-            <span className="flex items-center gap-2 text-sm sm:ml-auto">
-              Bỏ qua nhiệm vụ này?
-              <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => save.run(() => actions.skip(mission.id))}>
-                Bỏ qua
-              </Button>
-              <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmSkip(false)}>
-                Không
-              </Button>
-            </span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmSkip(true)}
-              className="min-h-11 text-sm text-muted underline-offset-4 hover:text-foreground hover:underline sm:ml-auto"
-            >
-              Bỏ qua nhiệm vụ
-            </button>
-          )
-        ) : null}
       </div>
+      {!completed ? (
+        confirmSkip ? (
+          <p className="flex flex-wrap items-center gap-2 text-sm">
+            Bỏ qua câu này?
+            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => save.run(() => actions.skip(mission.id))}>
+              Bỏ qua
+            </Button>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmSkip(false)}>
+              Không
+            </Button>
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmSkip(true)}
+            className="-mt-2 min-h-11 self-start text-xs text-muted underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Em không muốn trả lời câu này
+          </button>
+        )
+      ) : null}
     </div>
   );
 }

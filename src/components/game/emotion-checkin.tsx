@@ -24,10 +24,10 @@ export function EmotionCheckin({ missionId, existing }: { missionId: string; exi
 
   return (
     <section aria-labelledby={`checkin-${missionId}`} className="rounded-2xl bg-game-ivory p-5 md:p-6">
-      <p className="eyebrow text-muted">Emotion Check-in</p>
-      <h3 id={`checkin-${missionId}`} className="mt-2 font-display text-display-sm font-medium">
-        How are you feeling today?
+      <h3 id={`checkin-${missionId}`} className="font-display text-display-sm font-medium">
+        {existing ? "Cảm xúc của em" : "Bây giờ em thấy thế nào?"}
       </h3>
+      {!existing ? <p className="mt-1 text-sm text-muted">Chọn nhanh 3 mục dưới đây là xong.</p> : null}
 
       {!editing && existing ? (
         <div className="mt-4 flex flex-col gap-3">
@@ -38,7 +38,7 @@ export function EmotionCheckin({ missionId, existing }: { missionId: string; exi
           </p>
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <div>
-              <dt className="text-xs text-muted">Cảm xúc</dt>
+              <dt className="text-xs text-muted">Tâm trạng</dt>
               <dd>{existing.moodScore} · {moodScoreLabel(existing.moodScore)}</dd>
             </div>
             <div>
@@ -66,7 +66,7 @@ export function EmotionCheckin({ missionId, existing }: { missionId: string; exi
           }}
         >
           <fieldset>
-            <legend className="text-sm font-medium">Cảm xúc của bạn <span className="font-normal text-muted">(tối đa {MAX_MOOD_LABELS})</span></legend>
+            <legend className="text-sm font-medium">1. Em đang thấy… <span className="font-normal text-muted">(chọn tối đa {MAX_MOOD_LABELS})</span></legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {MOOD_LABELS.map((m) => {
                 const on = labels.includes(m.id);
@@ -89,12 +89,12 @@ export function EmotionCheckin({ missionId, existing }: { missionId: string; exi
             </div>
           </fieldset>
 
-          <ScaleField legend="Mood Score" options={MOOD_SCORES} value={mood} onChange={setMood} name={`mood-${missionId}`} />
-          <ScaleField legend="Energy Score" options={ENERGY_SCORES} value={energy} onChange={setEnergy} name={`energy-${missionId}`} />
+          <ScaleField legend="2. Tâm trạng" options={MOOD_SCORES} value={mood} onChange={setMood} name={`mood-${missionId}`} />
+          <ScaleField legend="3. Năng lượng" options={ENERGY_SCORES} value={energy} onChange={setEnergy} name={`energy-${missionId}`} />
 
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">
-              Điều gì đang ở trong tâm trí bạn hôm nay? <span className="font-normal text-muted">(không bắt buộc)</span>
+              Muốn nói thêm gì không? <span className="font-normal text-muted">(không bắt buộc)</span>
             </span>
             <input
               value={note}
@@ -108,7 +108,7 @@ export function EmotionCheckin({ missionId, existing }: { missionId: string; exi
 
           <div className="flex flex-wrap gap-3">
             <Button type="submit" disabled={action.pending || !labels.length || !mood || !energy}>
-              {existing ? "Lưu check-in" : "Ghi lại cảm xúc"}
+              {existing ? "Lưu thay đổi" : "Lưu cảm xúc"}
             </Button>
             {existing ? (
               <Button type="button" variant="ghost" onClick={() => setEditing(false)}>
@@ -116,9 +116,6 @@ export function EmotionCheckin({ missionId, existing }: { missionId: string; exi
               </Button>
             ) : null}
           </div>
-          <p className="-mt-3 text-xs text-muted">
-            Đây là ghi chép cho chính bạn, không phải bài đánh giá. Chỉ lưu trên thiết bị này.
-          </p>
         </form>
       )}
     </section>
@@ -142,7 +139,7 @@ function ScaleField({
   return (
     <fieldset>
       <legend className="text-sm font-medium">
-        {legend} <span className="font-normal text-muted">{current ? `· ${current.label}` : "(1–5)"}</span>
+        {legend} <span className="font-normal text-muted">{current ? `· ${current.label}` : "(1 thấp → 5 cao)"}</span>
       </legend>
       <div className="mt-3 grid grid-cols-5 gap-1.5">
         {options.map((o) => (
