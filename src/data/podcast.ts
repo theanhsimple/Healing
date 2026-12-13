@@ -2110,6 +2110,143 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode09Script: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em có thích nhìn những tấm bản đồ không?
+
+Hồi nhỏ, anh rất thích lần ngón tay theo những con đường trên bản đồ, tưởng tượng xem ở cuối mỗi con đường ấy sẽ có gì.
+
+Có khi là một ngôi làng nằm giữa những ngọn núi. Có khi là một căn nhà nhỏ bên hồ. Cũng có khi là một nơi chẳng có tên.
+
+Anh từng dành cả một buổi chiều để đi qua rất nhiều vùng đất như thế, mà chẳng hề bước chân ra khỏi nhà.
+
+Câu chuyện hôm nay cũng bắt đầu từ một tấm bản đồ.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Trong căn nhà của ông có một tấm bản đồ rất cũ.
+
+Nó được treo ngay phía trên chiếc bàn uống nước, với những đường bút đỏ chạy qua từng con phố, những ngõ nhỏ và vài ngôi làng nằm dọc theo dòng sông.
+
+Ông từng làm nghề đưa thư.
+
+Suốt hơn ba mươi năm, chiếc xe đạp của ông đã đi qua gần hết những con đường trên tấm bản đồ ấy.
+
+Mỗi dịp về chơi, cậu cháu trai lại kéo ghế đến bên ông, chỉ vào một nơi nào đó và hỏi ở đó có gì.
+
+Ông kể về một con dốc rất dài, một cây đa nơi lũ trẻ thường chơi trốn tìm, một tiệm bánh đã mở cửa từ khi bố cậu còn nhỏ.
+
+Có những nơi ông chẳng nhớ tên đường, nhưng lại nhớ rất rõ nhà nào nuôi chó, nhà nào có giàn hoa giấy trước cổng.
+
+Một buổi chiều, cậu bé chỉ tay sang phía bên kia dòng sông.
+
+“Thế ở đây có gì hả ông?”
+
+Ông đeo kính, nhìn một lúc rồi lắc đầu.
+
+“Chỗ ấy ông chưa đến bao giờ.”
+
+Cậu bé ngạc nhiên.
+
+“Ông cũng có chỗ chưa từng đến ạ?”
+
+“Có chứ. Nhiều lắm.”
+
+Cậu nhìn khoảng đất bên kia sông. Trên bản đồ, nó chỉ là một mảng màu xanh nhạt, chẳng có đường đi hay một dấu bút đỏ nào.
+
+“Thế mai ông cháu mình sang đấy nhé?”
+
+Ông bật cười.
+
+“Để làm gì?”
+
+“Để xem ở đấy có gì.”
+
+Sáng hôm sau, bà gói cho hai ông cháu mấy chiếc bánh, một bình nước và dặn ông đừng có ham đi quá xa.
+
+Chiếc xe đạp cũ được dắt ra khỏi sân.
+
+Cậu bé ngồi phía sau, ôm chiếc ba lô nhỏ. Còn ông đạp xe về phía bến đò, nơi ngày trước ông vẫn thường kết thúc chuyến đưa thư của mình.
+
+Khi chiếc đò rời bến, cậu bé háo hức nhìn xuống mặt nước.
+
+Ông cũng vậy.
+
+Bao nhiêu năm sống bên dòng sông này, đây là lần đầu tiên ông nhìn thấy ngôi làng của mình từ giữa dòng.
+
+Mái đình nhô lên sau những tán cây. Xa hơn một chút là cây gạo trước cổng làng.
+
+Ông chỉ tay về phía ấy.
+
+“Kia kìa, nhà ông cháu mình ở ngay sau hàng cây đấy.”
+
+Sang đến bờ bên kia, hai ông cháu đi theo một con đường đất nhỏ.
+
+Họ gặp một đàn bò đang thong thả gặm cỏ, một người đàn ông ngồi đan rổ trước hiên nhà và một vườn hoa cải vàng trải dài đến tận mép nước.
+
+Cậu bé chạy trước một đoạn rồi lại quay về gọi ông.
+
+“Ông ơi, bên này còn đẹp hơn cả trong bản đồ!”
+
+Ông chống xe bên một gốc cây, lấy trong túi ra hai chiếc bánh bà đã chuẩn bị.
+
+Hai ông cháu ngồi ăn, nhìn dòng sông chậm rãi trôi qua trước mặt.
+
+“Ông có biết con đường kia dẫn đến đâu không?”
+
+Cậu bé hỏi, chỉ về phía một hàng cây xa xa.
+
+Ông nhìn theo.
+
+“Không biết.”
+
+“Hay mình đi tiếp đi ông?”
+
+Ông nhìn chiếc xe đạp, rồi nhìn quãng đường trước mặt.
+
+“Được. Nhưng lúc về cháu phải đạp xe đấy nhé!”
+
+Cậu bé cười vang.
+
+Chiều hôm ấy, khi trở về nhà, hai ông cháu lại đứng trước tấm bản đồ cũ.
+
+Ông lấy một chiếc bút đỏ, vẽ thêm một đường nhỏ từ bến đò sang phía bên kia sông.
+
+Cậu bé cẩn thận vẽ bên cạnh một bông hoa màu vàng.
+
+Rồi cậu chỉ vào một khoảng đất khác, xa hơn về phía những ngọn núi.
+
+“Còn chỗ này thì sao hả ông?”
+
+Ông nhìn một lúc, mỉm cười.
+
+“Chỗ ấy để dành cho lần sau.”
+`),
+  },
+  {
+    label: "Lời gửi cuối tập",
+    paragraphs: passage(`
+Em này,
+
+Anh thích nghĩ rằng trên tấm bản đồ của mỗi người vẫn còn rất nhiều khoảng đất chưa được tô màu.
+
+Anh cũng có vài nơi muốn đến. Một thị trấn nhỏ có tuyết rơi, một ngôi làng nằm dưới chân núi, hay một con đường ven biển đủ dài để đi mãi mà chưa muốn quay về.
+
+Có lẽ anh sẽ để dành một vài nơi cho những chuyến đi cùng em.
+
+Còn đi đâu trước, hôm nào mình cùng mở bản đồ ra xem nhé.
+
+Chúc em ngủ ngon.
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -2307,7 +2444,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode08Script,
   },
-  upcoming(9, "tap-09", "Những nơi ta chưa từng đến", "2026-12-13", "Sự tò mò khiến cuộc sống luôn mới"),
+  {
+    number: 9,
+    slug: "tap-09-nhung-noi-ta-chua-tung-den",
+    title: "Những nơi ta chưa từng đến",
+    tagline: "Một tấm bản đồ cũ, một chuyến đò ngang, và những vùng đất còn chờ được khám phá.",
+    airDate: "2026-12-13",
+    durationLabel: "4 phút 58 giây",
+    status: "published",
+    keyMessage: "Anh thích nghĩ rằng trên tấm bản đồ của mỗi người vẫn còn rất nhiều khoảng đất chưa được tô màu.",
+    poster: {
+      src: asset("/images/podcast/tap-09-nhung-noi-ta-chua-tung-den.jpg"),
+      alt: "Poster tập 09: ông cụ đội mũ nồi chỉ lên tấm bản đồ cũ có đường bút đỏ, cậu cháu đeo ba lô chống cằm nhìn theo; ngoài hiên là chiếc xe đạp cũ, bến đò và dòng sông bên những vườn hoa vàng — Những nơi ta chưa từng đến",
+      width: 1122,
+      height: 1402,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-09-nhung-noi-ta-chua-tung-den.mp3?v=1"),
+      durationSeconds: 298,
+    },
+    script: episode09Script,
+  },
   upcoming(10, "tap-10", "Học cách không so sánh", "2026-12-15", "Mỗi người có một nhịp trưởng thành riêng"),
   upcoming(11, "tap-11", "Cuộc đời của một chiếc lá", "2026-12-17", "Một góc nhìn khác về thay đổi"),
   upcoming(12, "tap-12", "Những điều muốn giữ lại", "2026-12-20", "Nhìn lại những khoảnh khắc đẹp trong tuần"),
