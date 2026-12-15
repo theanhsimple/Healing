@@ -142,7 +142,9 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
                     key={i}
                     className="font-display text-[1.3125rem] leading-[1.6] text-pretty text-foreground"
                   >
-                    {paragraph}
+                    {paragraph.split(/\*\*(.+?)\*\*/).map((part, j) =>
+                      j % 2 ? <strong key={j} className="font-semibold">{part}</strong> : part,
+                    )}
                   </p>
                 ))}
               </div>

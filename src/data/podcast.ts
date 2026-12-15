@@ -2247,6 +2247,137 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode10Script: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em này, anh nghĩ những người thích nhảy thường có một thói quen khá giống nhau.
+
+Đôi khi chỉ cần nghe thấy một bản nhạc hay, dù đang đứng trong thang máy, đi bộ trên phố hay chờ đồ ăn ở một nhà hàng, đôi chân cũng tự nhiên muốn chuyển động theo.
+
+Có những lúc anh phải cố đứng im vì sợ mọi người xung quanh nhìn thấy.
+
+Mà chắc em cũng chẳng khá hơn anh là mấy.
+
+Câu chuyện tối nay diễn ra trong một phòng tập nhảy, vào những ngày cuối năm.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Phòng tập nằm trên tầng ba của một tòa nhà cũ. Một bên là tấm gương lớn, bên còn lại có những ô cửa kính nhìn xuống con phố lúc nào cũng đông người qua lại.
+
+Vào những ngày tháng Mười Hai, căn phòng thường sáng đèn đến tận khuya.
+
+Năm ấy, một người đàn ông nhận lời hướng dẫn một nhóm nhân viên văn phòng chuẩn bị tiết mục cho buổi tiệc cuối năm.
+
+Trong số mười hai người, có lẽ chỉ hai người từng học nhảy.
+
+Buổi tập đầu tiên bắt đầu bằng việc phân biệt chân trái và chân phải.
+
+“Bên trái của mọi người, không phải bên trái của tôi.”
+
+Anh phải nhắc lại đến lần thứ tư.
+
+Một chị đứng cuối hàng giơ tay:
+
+“Thầy cứ quay lưng lại đi, chứ nhìn thầy trong gương em không biết mình còn bao nhiêu cái chân nữa.”
+
+Cả phòng bật cười.
+
+Những buổi tập sau đó cũng chẳng khá hơn là bao.
+
+Có một anh thường đến muộn vì phải đón con. Mỗi lần đến nơi, anh vẫn mặc nguyên áo sơ mi công sở, chỉ kịp thay đôi giày.
+
+Một chị khác mang theo cuốn sổ nhỏ, cẩn thận ghi từng động tác bằng những ký hiệu mà có lẽ chỉ mình chị hiểu.
+
+Còn hai người đứng ở hàng đầu, cứ đến đoạn xoay người là lại quay mặt vào nhau.
+
+Tập được hơn một tuần, cả nhóm bắt đầu có thói quen ăn tối cùng nhau sau giờ tập.
+
+Họ kéo xuống quán phở dưới chân tòa nhà, vừa ăn vừa tranh luận xem hôm nay ai là người nhảy sai nhiều nhất.
+
+Người đàn ông dần biết thêm nhiều chuyện về những học trò của mình.
+
+Chị hay ghi chép động tác từng rất thích nhảy khi còn đi học, nhưng đã gần hai mươi năm chưa bước vào một phòng tập.
+
+Anh thường đến muộn có một cô con gái nhỏ. Mỗi tối về nhà, anh đều nhờ con mở nhạc để tập lại. Hôm nào quên động tác, cô bé còn đứng khoanh tay nhắc bố.
+
+Rồi ngày biểu diễn cũng đến.
+
+Phía sau cánh gà, mọi người bỗng trở nên im lặng khác thường.
+
+Chị hay ghi chép vẫn cầm cuốn sổ trên tay. Hai người thường xoay nhầm hướng đang tranh thủ tập lại lần cuối.
+
+Anh nhìn cả nhóm, giơ tay ra.
+
+“Nào, đập tay cái. Lát nữa xuống sân khấu rồi tính tiếp.”
+
+Tiếng nhạc vang lên.
+
+Từ bên cánh gà, anh nhìn thấy những gương mặt đã quen thuộc suốt mấy tuần qua.
+
+Vẫn có người vào nhạc hơi chậm. Một động tác xoay chưa được trọn vẹn. Đội hình ở đoạn cuối cũng lệch mất một chút.
+
+Nhưng chị đứng cuối hàng, người từng chẳng biết phải đặt chân ở đâu, đang cười rất tươi.
+
+Anh chàng thường đến muộn còn tranh thủ vẫy tay về phía cô con gái đang ngồi dưới sân khấu.
+
+Tiết mục kết thúc trong tiếng reo hò.
+
+Cả nhóm chạy vào cánh gà, ôm lấy nhau. Có người lập tức đòi xem lại video, có người vẫn chưa tin mình vừa nhảy trước đông người đến thế.
+
+Buổi tối hôm ấy, khi phần biểu diễn đã kết thúc, âm nhạc trong khán phòng chuyển sang một giai điệu sôi động.
+
+Anh đang ngồi uống nước thì một người trong nhóm chạy đến kéo tay.
+
+“Thầy ơi, ra nhảy đi!”
+
+“Vừa nhảy xong chưa đủ à?”
+
+“Lần này không phải tập nữa!”
+
+Anh bật cười, đặt cốc nước xuống.
+
+Giữa sàn nhảy, những người học trò của anh đang tự nghĩ ra đủ thứ động tác. Có người nhảy lại đoạn choreography vừa biểu diễn, có người chẳng theo bài nào cả.
+
+Chị hay ghi chép đã để cuốn sổ ở đâu đó.
+
+Anh cũng bước vào giữa mọi người, bắt nhịp rồi làm vài động tác ngẫu hứng.
+
+Cô con gái nhỏ chạy đến nắm tay bố. Hai bố con xoay một vòng, suýt va vào những người bên cạnh.
+
+Tiếng cười hòa vào tiếng nhạc.
+
+Ở góc phòng, trên một chiếc ghế phủ áo khoác, cuốn sổ ghi từng nhịp đếm vẫn nằm im.
+
+Chẳng còn ai cần mở nó ra nữa.
+`),
+  },
+  {
+    label: "Lời gửi cuối tập",
+    paragraphs: passage(`
+Em này,
+
+Kể chuyện đến đây, tự nhiên anh lại muốn bật một bản nhạc thật hay.
+
+Anh cũng khá tò mò, nếu có một sàn nhảy, một bản nhạc đúng gu và hai đứa mình ở đó, không biết ai sẽ là người chịu dừng trước nhỉ?
+
+Mà với độ cháy của em, chắc anh cũng phải dè chừng một chút rồi.
+
+Thế nên, anh muốn để dành lời kết của tấm bưu thiếp hôm nay cho một lời mời.
+
+Một hôm nào đó, khi bản nhạc yêu thích của chúng mình vang lên...
+
+**May I have this dance?**
+
+Chúc em ngủ ngon.
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -2465,7 +2596,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode09Script,
   },
-  upcoming(10, "tap-10", "Học cách không so sánh", "2026-12-15", "Mỗi người có một nhịp trưởng thành riêng"),
+  {
+    number: 10,
+    slug: "tap-10-nhung-nguoi-lon-tap-nhay",
+    title: "Những người lớn tập nhảy",
+    tagline: "Một phòng tập nhảy những ngày cuối năm, mười hai người lớn còn lẫn chân trái chân phải, và một sàn nhảy nơi chẳng còn ai cần đếm nhịp.",
+    airDate: "2026-12-15",
+    durationLabel: "5 phút 33 giây",
+    status: "published",
+    keyMessage: "Một hôm nào đó, khi bản nhạc yêu thích của chúng mình vang lên… May I have this dance?",
+    poster: {
+      src: asset("/images/podcast/tap-10-nhung-nguoi-lon-tap-nhay.jpg"),
+      alt: "Poster tập 10: một nhóm người lớn cười tươi nhảy tự do trong phòng tập có gương lớn và cửa kính nhìn ra phố đêm, vòng hoa Giáng sinh và tờ lịch tháng 12 trên tường, cuốn sổ nhỏ nằm trên chiếc ghế phủ áo khoác — Những người lớn tập nhảy",
+      width: 1122,
+      height: 1402,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-10-nhung-nguoi-lon-tap-nhay.mp3?v=1"),
+      durationSeconds: 333,
+    },
+    script: episode10Script,
+  },
   upcoming(11, "tap-11", "Cuộc đời của một chiếc lá", "2026-12-17", "Một góc nhìn khác về thay đổi"),
   upcoming(12, "tap-12", "Những điều muốn giữ lại", "2026-12-20", "Nhìn lại những khoảnh khắc đẹp trong tuần"),
 ];
