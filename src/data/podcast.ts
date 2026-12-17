@@ -2378,6 +2378,153 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode11Script: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em này, anh khá thích những ngày trước một chuyến đi.
+
+Nhất là khi vé đã đặt, ngày đã chọn, nhưng vẫn còn vài hôm nữa mới đến lúc xếp đồ vào vali.
+
+Thỉnh thoảng, giữa một ngày làm việc bình thường, anh lại nhớ ra mình sắp được đi đâu đó, được gặp ai đó.
+
+Và tự nhiên thấy ngày hôm ấy vui hơn một chút.
+
+Câu chuyện tối nay bắt đầu vào những ngày như thế.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Hai người sống ở hai thành phố khác nhau.
+
+Họ quen nhau đã lâu, đủ để nhận ra tâm trạng của người kia qua giọng nói, nhưng vẫn chưa có nhiều dịp ngồi cạnh nhau mà chẳng phải bận tâm đến giờ giấc.
+
+Những lần gặp trước đây thường gắn với một chuyến công tác. Có hôm vừa gọi món xong, anh đã phải tính xem mấy giờ nên ra sân bay.
+
+Một lần, cô đang kể dở một câu chuyện thì chiếc xe anh đặt đã đến.
+
+“Thôi, lần sau em kể tiếp.”
+
+Đến lần sau, cả hai chẳng còn nhớ câu chuyện ấy đang kể đến đâu.
+
+Một tối tháng Mười Hai, anh gửi cô ảnh hai tấm vé máy bay, một chiều đi và một chiều về.
+
+“Cuối tuần sau em có rảnh không?”
+
+“Anh lại có việc trong này à?”
+
+“Không, lần này anh vào chơi.”
+
+“Thế anh định đi đâu?”
+
+“Chưa biết. Anh mới đặt vé thôi.”
+
+Cô bật cười. Một người bình thường đi đâu cũng có lịch trình chi tiết như anh, lần này lại chẳng chuẩn bị gì.
+
+Những ngày sau đó, cô bắt đầu lưu lại vài địa điểm.
+
+Một quán ăn có món anh thích. Một quán cà phê nằm trong con hẻm nhỏ. Một nơi có thể ngồi nghe nhạc đến khuya.
+
+Có hôm, đang đi ăn cùng đồng nghiệp, cô còn gọi thêm một món chỉ vì muốn thử xem có ngon để lần sau dẫn anh đến không.
+
+Còn anh, mỗi tối lại gửi thêm một bài hát.
+
+“Bài này nghe trên xe chắc hay.”
+
+“Bài này để hôm nào mình nghe cùng nhau.”
+
+Danh sách nhạc cứ dài dần, trong khi ngày gặp mặt mỗi lúc một gần.
+
+Thế rồi, ba ngày trước cuộc hẹn, công ty cô có việc phát sinh. Cô phải làm thêm vào chiều thứ Bảy.
+
+Tối hôm ấy, cô gọi cho anh.
+
+“Chắc em phải thay đổi lịch một chút rồi. Em sợ anh vào đây lại mất công chờ.”
+
+“Em làm đến mấy giờ?”
+
+“Chắc khoảng sáu giờ. Mà em còn định đưa anh đi mấy chỗ nữa.”
+
+“Thế sáu giờ em muốn ăn gì?”
+
+Cô ngẫm nghĩ.
+
+“Có một quán mì gần công ty. Bình thường em hay ăn ở đấy.”
+
+“Ngon không?”
+
+“Ngon. Nhưng quán bé lắm, chẳng có gì đẹp đâu.”
+
+“Thế càng tốt, đỡ phải xếp hàng chụp ảnh.”
+
+Cô bật cười.
+
+Rồi hai người dành gần nửa tiếng tranh luận xem nên gọi mì nước hay mì trộn.
+
+Cuộc trò chuyện hôm ấy kết thúc muộn hơn thường lệ.
+
+Trước khi ngủ, cô mở lại danh sách những nơi đã lưu. Sau một hồi suy nghĩ, cô thêm quán mì nhỏ gần công ty vào đầu danh sách.
+
+Tối thứ Sáu, ở một thành phố cách đó hàng trăm cây số, anh mở vali, xếp vào vài bộ quần áo.
+
+Anh chợt nhớ đến cuốn sách cô từng nhờ tìm, liền quay lại bàn làm việc lấy thêm.
+
+Điện thoại sáng lên.
+
+“Anh chuẩn bị đồ chưa?”
+
+“Gần xong rồi.”
+
+“Nhớ mang giày dễ đi nhé. Em thích đi bộ lắm.”
+
+“Biết rồi. Còn gì nữa không?”
+
+“À, có một chuyện em định kể anh nghe từ lâu rồi.”
+
+“Chuyện gì?”
+
+“Mai gặp rồi kể.”
+
+Anh mỉm cười, kéo khóa vali.
+
+Ở thành phố bên kia, cô đặt báo thức, kiểm tra lại những công việc cần hoàn thành vào sáng hôm sau.
+
+Trước khi tắt đèn, cô gửi thêm một tin nhắn.
+
+“Mai gặp nhé!”
+
+Anh trả lời:
+
+“Ừm, mai gặp.”
+
+Đêm ấy, hai thành phố vẫn sáng đèn như mọi ngày.
+
+Chỉ có một chiếc vali đã được đặt sẵn bên cửa và một bàn ăn nhỏ ở quán mì mà ngày mai sẽ có thêm một người ngồi cùng.
+`),
+  },
+  {
+    label: "Lời gửi cuối tập",
+    paragraphs: passage(`
+Em này,
+
+Kể đến đây, tự nhiên anh cũng thấy hơi háo hức về cuộc hẹn sắp tới của chúng mình.
+
+Anh đã nghĩ đến vài món muốn ăn cùng em, vài bản nhạc muốn nghe chung và cả những câu chuyện mà anh nghĩ gặp nhau rồi kể sẽ vui hơn.
+
+Còn đi đâu, làm gì, chắc mình cứ thong thả thôi nhỉ?
+
+Anh để dành những điều còn lại cho ngày gặp em.
+
+Chúc em ngủ ngon.
+
+Hẹn gặp em vào ngày 24 nhé!
+
+Hẹn gặp em ở tấm bưu thiếp tiếp theo.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -2617,7 +2764,23 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode10Script,
   },
-  upcoming(11, "tap-11", "Cuộc đời của một chiếc lá", "2026-12-17", "Một góc nhìn khác về thay đổi"),
+  {
+    number: 11,
+    slug: "tap-11-cuoc-hen-khong-can-ly-do",
+    title: "Cuộc hẹn không cần lý do",
+    tagline: "Hai thành phố, hai tấm vé máy bay, một danh sách nhạc cứ dài dần và một quán mì nhỏ sắp có thêm một người ngồi cùng.",
+    airDate: "2026-12-17",
+    durationLabel: "Khoảng 5 phút",
+    status: "published",
+    keyMessage: "Anh để dành những điều còn lại cho ngày gặp em.",
+    poster: {
+      src: asset("/images/podcast/tap-11-cuoc-hen-khong-can-ly-do.jpg"),
+      alt: "Poster tập 11: góc phòng buổi tối bên cửa sổ nhìn ra thành phố lên đèn, chiếc vali đặt sẵn cạnh cửa, tách cà phê bốc khói, cuốn sách, tai nghe và điện thoại hiện tin nhắn mới trên bàn gỗ — Cuộc hẹn không cần lý do",
+      width: 1086,
+      height: 1448,
+    },
+    script: episode11Script,
+  },
   upcoming(12, "tap-12", "Những điều muốn giữ lại", "2026-12-20", "Nhìn lại những khoảnh khắc đẹp trong tuần"),
 ];
 
