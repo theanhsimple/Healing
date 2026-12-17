@@ -2770,7 +2770,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
     title: "Cuộc hẹn không cần lý do",
     tagline: "Hai thành phố, hai tấm vé máy bay, một danh sách nhạc cứ dài dần và một quán mì nhỏ sắp có thêm một người ngồi cùng.",
     airDate: "2026-12-17",
-    durationLabel: "Khoảng 5 phút",
+    durationLabel: "4 phút 54 giây",
     status: "published",
     keyMessage: "Anh để dành những điều còn lại cho ngày gặp em.",
     poster: {
@@ -2778,6 +2778,10 @@ export const podcastEpisodes: PodcastEpisode[] = [
       alt: "Poster tập 11: góc phòng buổi tối bên cửa sổ nhìn ra thành phố lên đèn, chiếc vali đặt sẵn cạnh cửa, tách cà phê bốc khói, cuốn sách, tai nghe và điện thoại hiện tin nhắn mới trên bàn gỗ — Cuộc hẹn không cần lý do",
       width: 1086,
       height: 1448,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-11-cuoc-hen-khong-can-ly-do.mp3?v=1"),
+      durationSeconds: 294,
     },
     script: episode11Script,
   },
