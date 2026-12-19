@@ -2525,6 +2525,193 @@ Hẹn gặp em ở tấm bưu thiếp tiếp theo.
   },
 ];
 
+const episode12Script: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em này, anh có một thắc mắc.
+
+Không biết những người đã yêu nhau ba mươi, bốn mươi năm, khi chuẩn bị cho một buổi hẹn, họ có còn đứng trước tủ quần áo thật lâu để chọn xem hôm nay nên mặc gì không nhỉ?
+
+Họ có còn đến sớm một chút, để ý xem người kia có thay đổi kiểu tóc, hay thỉnh thoảng vẫn nghĩ ra vài điều bất ngờ dành cho nhau?
+
+Câu chuyện tối nay bắt đầu từ một buổi hẹn như thế.
+
+Chỉ có điều, khi ấy, cả hai vẫn còn rất trẻ.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Một buổi tối tháng Mười Hai, trong nhà hàng nhỏ nằm dưới những tán cây ven đường, có một chàng trai đã đổi chỗ ngồi đến hai lần.
+
+Ban đầu, anh chọn chiếc bàn cạnh cửa sổ. Sau đó lại thấy chiếc bàn ngoài hiên có vẻ dễ chịu hơn.
+
+Đến khi người phục vụ mang thực đơn ra lần thứ ba, anh quyết định ngồi yên.
+
+Anh đang đợi một cô gái.
+
+Cuộc hẹn đầu tiên của họ.
+
+Cô đến muộn vài phút, mặc một chiếc váy màu kem, mái tóc còn hơi rối vì gió.
+
+“Anh đợi em lâu chưa?”
+
+“Anh cũng vừa đến thôi.”
+
+Người phục vụ đứng gần đó khẽ mỉm cười.
+
+Bữa tối hôm ấy kéo dài gần ba tiếng.
+
+Họ nói về những bộ phim yêu thích, những chuyến đi chưa thực hiện, về một hiệu sách mà cả hai từng ghé qua rất nhiều lần nhưng chưa bao giờ tình cờ gặp nhau.
+
+Đến khi nhà hàng bắt đầu thu dọn bàn ghế, anh mới đề nghị đưa cô về.
+
+Nhà cô cách đó hai con phố.
+
+Vậy mà hôm ấy, cả hai lại chọn đi vòng qua công viên, nơi những dây đèn Giáng sinh vừa được thắp sáng.
+
+Đến trước cửa nhà, anh đứng tần ngần một lúc rồi hỏi:
+
+“Cuối tuần sau em có muốn gặp anh nữa không?”
+
+Cô cười.
+
+“Thế anh định để em đợi đến tận cuối tuần sau à?”
+
+Họ có thêm rất nhiều cuộc hẹn sau đó.
+
+Có lần cùng nhau đi xem một triển lãm tranh mà cả hai đều chẳng hiểu lắm. Có lần dành trọn một buổi chiều trong hiệu sách, mỗi người say mê đọc một cuốn ở hai góc khác nhau.
+
+Trong một chuyến đi biển, họ từng ngồi đến tận khi trời tối chỉ để tranh luận xem nếu sau này có một căn nhà gần biển thì nên trồng cây gì trước sân.
+
+Rồi họ kết hôn.
+
+Căn nhà đầu tiên của hai người nằm trên tầng năm của một khu chung cư giữa thành phố.
+
+Chẳng có biển.
+
+Nhưng ngoài ban công vẫn đủ chỗ cho hai chiếc ghế và vài chậu hoa.
+
+Những năm sau đó, căn nhà có thêm tiếng trẻ con, những món đồ chơi nằm khắp nơi và một chiếc tủ lạnh dán đầy thời khóa biểu.
+
+Có những bữa tối, hai người thay phiên nhau ăn vì một trong hai phải dỗ con ngủ.
+
+Có những hôm nằm xuống giường, cô định kể cho anh nghe một chuyện ở công ty. Kể được nửa chừng, quay sang đã thấy anh ngủ say.
+
+Rồi một chiều thứ Sáu, trong lúc đang làm việc, cô nhận được tin nhắn.
+
+“Tối mai em có hẹn với ai chưa?”
+
+Cô nhìn tên người gửi, hơi buồn cười.
+
+“Có chứ. Với chồng em. Sao thế?”
+
+“Thế em hỏi hộ anh xem chồng em có cho anh mời em đi ăn tối không?”
+
+Cô bật cười giữa văn phòng.
+
+Tối hôm sau, bà ngoại sang trông hai đứa nhỏ.
+
+Anh đứng dưới sảnh đợi cô với một bó hoa trên tay.
+
+Còn cô, sau gần nửa tiếng đứng trước tủ quần áo, cuối cùng cũng chọn được một chiếc váy màu kem.
+
+Khi cô bước ra khỏi thang máy, anh nhìn cô một lúc lâu.
+
+“Gì đấy? Trông em lạ lắm à?”
+
+“Không. Anh đang nghĩ ngày trước mình cũng có mắt nhìn người phết.”
+
+Cô đánh nhẹ vào vai anh.
+
+Bữa tối hôm ấy, họ vẫn kể chuyện con cái, chuyện công việc, chuyện chiếc máy điều hòa trong phòng khách cần phải sửa.
+
+Nhưng lần này, cô đã kể hết được câu chuyện ở công ty.
+
+Và anh vẫn còn thức để nghe đến cuối.
+
+Nhiều năm sau.
+
+Vẫn vào một buổi tối tháng Mười Hai, dưới những tán cây được giăng đèn rực rỡ, có hai đôi khách ngồi ở hai chiếc bàn cạnh nhau.
+
+Ở chiếc bàn bên trái, một chàng trai trẻ đang lúng túng rót rượu. Cô gái ngồi đối diện chống cằm, mỉm cười nghe anh kể chuyện.
+
+Ở chiếc bàn bên phải, một người phụ nữ tóc bạc cũng đang chống cằm như thế.
+
+Bà khẽ nghiêng người về phía chồng.
+
+“Ông nhìn hai đứa bên kia kìa. Chắc mới hẹn hò.”
+
+Ông quay sang nhìn rồi cười.
+
+“Ngày xưa tôi có hồi hộp thế đâu nhỉ?”
+
+“Thế ai là người đến sớm gần nửa tiếng, còn đổi bàn mấy lần?”
+
+Ông ngạc nhiên.
+
+“Sao bà biết?”
+
+“Anh phục vụ kể cho tôi nghe từ lần thứ hai mình đến đây rồi.”
+
+Hai người cùng bật cười.
+
+Ăn tối xong, ông khoác áo cho bà. Ngoài phố, người ta đang mở một bản nhạc Giáng sinh cũ.
+
+Đến đầu ngã tư, ông định rẽ về phía nhà thì bà khẽ kéo tay ông lại.
+
+“Đi đâu đấy?”
+
+“Thì về nhà.”
+
+Bà khoác tay ông, chỉ về phía những hàng cây sáng đèn bên kia đường.
+
+“Mình đi vòng qua công viên một chút nhé?”
+`),
+  },
+  {
+    label: "Lời gửi cuối mùa",
+    paragraphs: passage(`
+Em này,
+
+Anh khá thích chi tiết hai người đi vòng qua công viên.
+
+Ngày còn trẻ, có lẽ vì họ muốn được ở bên nhau lâu hơn một chút.
+
+Còn mấy chục năm sau, dù đã cùng trở về một nhà, họ vẫn thích đi con đường xa hơn.
+
+Dễ thương nhỉ?
+
+Vậy là mình đã đi đến tấm bưu thiếp thứ mười hai rồi đấy.
+
+Từ một người họa sĩ với vệt nắng vàng trên tấm vải trắng, cuộc trò chuyện giữa Mặt Trời và Mặt Trăng, cho đến cuộc hẹn của hai người đã cùng nhau đi qua gần cả một đời.
+
+Một tháng trôi qua nhanh thật.
+
+Anh không biết sau này em sẽ còn nhớ bao nhiêu câu chuyện trong số ấy.
+
+Còn anh, chắc anh sẽ nhớ những buổi tối ngồi chọn nhạc, những lần thu âm lại chỉ vì đọc vấp một câu, và cả những hôm vừa gửi em một câu chuyện, anh đã bắt đầu nghĩ xem lần sau sẽ kể em nghe chuyện gì.
+
+Ban đầu, anh chỉ nghĩ đến việc làm một điều gì đó nho nhỏ để em có thêm vài phút dễ chịu trước khi đi ngủ.
+
+Rồi chẳng biết từ bao giờ, chính anh cũng bắt đầu mong chờ những tối thứ Ba, thứ Năm và Chủ nhật.
+
+Cảm ơn em đã trở thành thính giả đặc biệt nhất của Little Postcard.
+
+Nếu có một điều anh muốn giữ lại sau tất cả những tấm bưu thiếp này, có lẽ đó là niềm vui được kể chuyện cho em nghe.
+
+À, còn một chuyện nữa.
+
+Hôm 24 tới, nếu ăn tối xong mà em vẫn chưa buồn ngủ…
+
+Mình cũng đi bộ thêm một đoạn nhé?
+
+Chúc em ngủ ngon.
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -2785,7 +2972,27 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode11Script,
   },
-  upcoming(12, "tap-12", "Những điều muốn giữ lại", "2026-12-20", "Nhìn lại những khoảnh khắc đẹp trong tuần"),
+  {
+    number: 12,
+    slug: "tap-12-nhung-dieu-muon-giu-lai",
+    title: "Những điều muốn giữ lại",
+    tagline: "Một buổi hẹn đầu tiên dưới những tán cây giăng đèn, một buổi hẹn giữa những năm tháng bận rộn, và một buổi hẹn của hai mái tóc bạc. Tập khép lại mùa 1.",
+    airDate: "2026-12-20",
+    durationLabel: "6 phút 48 giây",
+    status: "published",
+    keyMessage: "Nếu có một điều anh muốn giữ lại sau tất cả những tấm bưu thiếp này, có lẽ đó là niềm vui được kể chuyện cho em nghe.",
+    poster: {
+      src: asset("/images/podcast/tap-12-nhung-dieu-muon-giu-lai.jpg"),
+      alt: "Poster tập 12 (Season Finale): hai ông bà khoác tay nhau đi trên lối lát gạch trong công viên giăng đèn buổi tối, phía xa một đôi trẻ nắm tay đi cạnh cột đèn và chiếc ghế dài, lá vàng rơi trên đường — Những điều muốn giữ lại",
+      width: 1122,
+      height: 1402,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-12-nhung-dieu-muon-giu-lai.mp3?v=1"),
+      durationSeconds: 408,
+    },
+    script: episode12Script,
+  },
 ];
 
 export const publishedEpisodes = podcastEpisodes.filter((e) => e.status === "published");
