@@ -7,4 +7,4 @@
 :HL["/Healing/_next/static/media/c40ab104e8736d09-s.p.40nt-n84502dc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":64,"c":"$Q2"}]]
-0:{"b":"6sU5KvEdzupnaz7HYILMY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"NpJtEWW9cC1uRJhOBg5K3","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
