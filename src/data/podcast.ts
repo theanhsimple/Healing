@@ -2988,7 +2988,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
       height: 1402,
     },
     audio: {
-      src: asset("/audio/podcast/tap-12-nhung-dieu-muon-giu-lai.mp3?v=1"),
+      src: asset("/audio/podcast/tap-12-nhung-dieu-muon-giu-lai.mp3?v=2"),
       durationSeconds: 408,
     },
     script: episode12Script,
