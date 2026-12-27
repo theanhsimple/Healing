@@ -2712,6 +2712,171 @@ Chúc em ngủ ngon.
   },
 ];
 
+const episodeSpecialScript: ScriptSection[] = [
+  {
+    label: "Lời mở đầu",
+    paragraphs: passage(`
+Em này, hôm nay hơi khác một chút nhỉ?
+
+Những lần trước, anh thường kể chuyện cho em nghe qua một chiếc điện thoại. Kể xong thì chúc em ngủ ngon, đôi khi còn chẳng biết em đã ngủ từ đoạn nào.
+
+Hôm nay thì anh có thể nhìn thấy người đang nghe câu chuyện của mình rồi.
+
+Thực ra, anh đã nghĩ khá lâu xem nên kể chuyện gì vào một buổi tối như thế này. Cuối cùng, anh chọn một câu chuyện về hai người và một tấm bưu thiếp chưa được viết.
+`),
+  },
+  {
+    label: "Câu chuyện",
+    paragraphs: passage(`
+Ở một thành phố nhỏ ven biển, có một cửa hàng bán bưu thiếp nằm ngay góc phố.
+
+Chủ cửa hàng là một ông cụ đã ngoài bảy mươi. Ông có một thói quen khá thú vị. Mỗi khi có khách mua bưu thiếp, ông thường hỏi họ định gửi cho ai.
+
+Một chiều tháng Mười Hai, có một chàng trai ghé vào cửa hàng.
+
+Anh đứng chọn rất lâu rồi lấy một tấm bưu thiếp có hình hai chiếc ghế gỗ đặt cạnh nhau, hướng ra biển.
+
+Ông cụ hỏi:
+
+“Cậu định gửi cho ai thế?”
+
+“Cho một người ở khá xa ạ.”
+
+“Có điều gì quan trọng muốn nói với người ấy à?”
+
+Chàng trai cười.
+
+“Cũng chẳng có gì quan trọng lắm. Cháu chỉ muốn cô ấy có thêm một chuyện vui để đọc vào cuối ngày.”
+
+Kể từ hôm đó, cứ vài ngày, chàng trai lại ghé qua. Khi thì chọn một tấm có hình con mèo nằm ngủ bên cửa sổ, khi thì một con đường đầy lá, khi lại là một căn nhà nhỏ sáng đèn giữa trời đông.
+
+Trên mỗi tấm bưu thiếp, anh viết một câu hỏi.
+
+Nếu hôm nay là một màu sắc, em sẽ chọn màu gì?
+
+Nếu được quay lại một khoảnh khắc trong quá khứ, em muốn trở về lúc nào?
+
+Một ngày bình yên của em sẽ trông như thế nào?
+
+Có những tấm nhận được hồi âm rất nhanh. Có những tấm phải đợi vài ngày. Cũng có những tấm chẳng nhận được câu trả lời.
+
+Một hôm, ông cụ tò mò hỏi:
+
+“Cậu không sốt ruột khi người ta không trả lời à?”
+
+Chàng trai nghĩ một lúc.
+
+“Cũng có lúc cháu tò mò chứ. Nhưng chắc cô ấy còn nhiều việc phải làm. Với cả, có những câu hỏi mà chính cháu cũng chưa chắc trả lời được ngay.”
+
+Ông cụ gật đầu rồi tiếp tục sắp xếp những tấm thiệp trên kệ.
+
+Cứ như thế, những tấm bưu thiếp dần trở thành một phần nhỏ trong cuộc sống của chàng trai.
+
+Thỉnh thoảng, khi đi ngang qua một cửa hàng đẹp, nghe được một bài hát hay hay bắt gặp một câu chuyện thú vị, anh lại nghĩ không biết cô gái ấy có thích không.
+
+Có hôm chẳng có chuyện gì đặc biệt, anh vẫn muốn hỏi xem ngày hôm nay của cô thế nào.
+
+Đến một buổi chiều cuối năm, chàng trai lại ghé cửa hàng.
+
+Lần này, anh chọn một tấm bưu thiếp trắng. Không hình vẽ, không dòng chữ in sẵn.
+
+Ông cụ nhìn anh, hỏi:
+
+“Hôm nay cậu định viết gì?”
+
+“Cháu chưa biết ạ.”
+
+“Thế gửi đi đâu?”
+
+“Lần này chắc cháu không cần gửi nữa. Cháu sắp được gặp cô ấy rồi.”
+
+Ông cụ bật cười, cất con tem vừa lấy ra vào ngăn kéo.
+
+“Vậy thì cậu cứ mang tấm thiệp trắng ấy đi.”
+
+“Tại sao lại để trắng ạ?”
+
+“Vì từ trước đến giờ, cậu luôn là người viết những dòng đầu tiên. Lần này, thử để hai người cùng viết xem sao.”
+
+Chàng trai nhìn tấm bưu thiếp một lúc rồi mỉm cười.
+
+Tối hôm ấy, chàng trai và cô gái ngồi đối diện nhau trong một quán nhỏ.
+
+Anh đặt tấm bưu thiếp trắng lên bàn.
+
+Cô gái cầm lên, lật qua lật lại rồi hỏi:
+
+“Ơ, sao hôm nay chẳng có câu hỏi nào thế?”
+
+“Thực ra là có một câu. Nhưng anh nghĩ câu này nên hỏi em trực tiếp.”
+
+“Câu gì mà đặc biệt thế?”
+
+Chàng trai im lặng một lúc.
+
+“Trước đây, anh thường nghĩ xem hôm nay nên kể cho em nghe câu chuyện gì, hỏi em điều gì để hiểu em hơn. Nhưng gần đây, anh lại hay nghĩ đến những chuyện khác.”
+
+“Chuyện gì?”
+
+“Anh nghĩ đến những nơi mình có thể cùng đến, những món ăn có thể cùng thử. Anh tò mò không biết hai đứa sẽ thế nào khi cùng trải qua một ngày rất bình thường. Anh cũng muốn em biết nhiều hơn về anh, kể cả những điều chẳng có gì thú vị.”
+
+Cô gái nhìn anh, chờ anh nói tiếp.
+
+“Anh vẫn thích kể chuyện cho em nghe. Chỉ là bây giờ, anh muốn có thêm những câu chuyện mà cả hai đứa đều có mặt trong đó.”
+
+Chàng trai đặt một chiếc bút bên cạnh tấm bưu thiếp.
+
+Ngoài cửa sổ, thành phố vẫn đông người qua lại. Bản nhạc trong quán vừa kết thúc, một bản nhạc khác chậm rãi vang lên.
+
+Tấm bưu thiếp vẫn còn để trắng.
+
+Và có lẽ, câu chuyện của chàng trai và cô gái nên dừng lại ở đây.
+
+Bởi phần tiếp theo sẽ cần đến lời của cả hai người.
+`),
+  },
+  {
+    label: "Lời kết",
+    paragraphs: passage(`
+Em này,
+
+Thực ra, câu chuyện hôm nay cũng có một chút chuyện của anh trong đó.
+
+Lúc bắt đầu trò chơi hai mươi ngày, anh chỉ nghĩ đơn giản là muốn làm một điều gì đó nho nhỏ cho em. Để sau một ngày bận rộn, em có thêm vài phút dành cho mình, còn anh có thêm cơ hội để hiểu em hơn.
+
+Nhưng rồi chẳng biết từ lúc nào, anh cũng bắt đầu mong chờ những cuộc trò chuyện ấy.
+
+Anh thích nghe em kể về một ngày của mình, thích cả những lúc hai đứa nói những chuyện chẳng đâu vào đâu. Đôi khi, gặp một điều gì đó thú vị trong ngày, anh cũng nghĩ đến việc sẽ kể cho em nghe.
+
+Và anh nhận ra mình muốn dành nhiều thời gian hơn cho em.
+
+Anh muốn biết em sẽ chọn món gì khi hai đứa cùng đi ăn, sẽ muốn đi đâu vào một ngày rảnh rỗi, hay sẽ cười thế nào khi anh kể một câu chuyện chẳng buồn cười lắm.
+
+Anh cũng muốn em hiểu anh nhiều hơn. Một phiên bản rất đời thường của anh, có những điều thú vị, có những thiếu sót và đôi khi cũng hơi trẻ con một chút.
+
+Anh nhớ em từng nói em không sống theo plan.
+
+Thế nên hôm nay, anh cũng chẳng muốn lên một kế hoạch xem câu chuyện của hai đứa sẽ đi đến đâu. Chuyện sau này, mình cứ để thời gian và những gì cả hai dành cho nhau trả lời.
+
+Nhưng có một điều ở hiện tại mà anh muốn nói rõ với em.
+
+Anh thích em.
+
+Và anh muốn hai đứa mình chính thức tìm hiểu nhau. Anh muốn chuyện này thật nghiêm túc, nhưng mình cứ từ từ, theo nhịp mà cả hai cảm thấy thoải mái.
+
+Anh muốn có thêm những cuộc hẹn, những chuyến đi, những buổi tối ngồi kể chuyện cho nhau nghe như hôm nay. Anh cũng muốn được lắng nghe những câu hỏi của em, để em có thể hiểu anh theo cách mà em muốn.
+
+Hai mươi ngày vừa rồi, anh là người chuẩn bị những câu hỏi, kể những câu chuyện và gửi những tấm bưu thiếp cho em.
+
+Hôm nay, anh muốn dành lại một tấm bưu thiếp trắng.
+
+Nếu có phần hai, anh muốn đó là câu chuyện do cả hai đứa cùng viết.
+
+Em có muốn cùng anh viết tiếp phần hai không?
+`),
+  },
+];
+
 export const podcastEpisodes: PodcastEpisode[] = [
   {
     number: 1,
@@ -2993,6 +3158,24 @@ export const podcastEpisodes: PodcastEpisode[] = [
     },
     script: episode12Script,
   },
+  {
+    number: 12.1,
+    badge: "Đặc biệt",
+    slug: "tap-12-1-tam-buu-thiep-khong-can-tem",
+    title: "Tấm bưu thiếp không cần tem",
+    tagline: "Hai mươi ngày, hai mươi câu hỏi. Và một tấm bưu thiếp còn để trống…",
+    airDate: "2026-12-24",
+    durationLabel: "6–8 phút",
+    status: "published",
+    keyMessage: "Phần một, anh kể em nghe. Phần hai, mình cùng viết nhé.",
+    poster: {
+      src: asset("/images/podcast/tap-12-1-tam-buu-thiep-khong-can-tem.jpg"),
+      alt: "Poster tập đặc biệt: tấm bưu thiếp trắng ghi “A New Chapter” cùng phong bì và chiếc bút trên bàn gỗ cạnh cửa sổ tuyết rơi, tách ca cao, đèn lồng, cây thông Giáng sinh và quả cầu tuyết — Tấm bưu thiếp không cần tem, mở ra Season 02: Câu chuyện của hai đứa mình",
+      width: 1086,
+      height: 1448,
+    },
+    script: episodeSpecialScript,
+  },
 ];
 
 export const publishedEpisodes = podcastEpisodes.filter((e) => e.status === "published");
@@ -3014,20 +3197,29 @@ export function nextEpisode(episode: PodcastEpisode): PodcastEpisode | undefined
 }
 
 /** Season weeks by air date, so a bonus episode joins its week without shifting the others. */
-export function episodesByWeek(): { week: number; range: string; episodes: PodcastEpisode[] }[] {
+export function episodesByWeek(): { week: number; label?: string; range: string; episodes: PodcastEpisode[] }[] {
   const weeks = [
     { range: "24/11 – 29/11", from: "2026-11-24", to: "2026-11-30" },
     { range: "01/12 – 06/12", from: "2026-12-01", to: "2026-12-07" },
     { range: "08/12 – 13/12", from: "2026-12-08", to: "2026-12-14" },
     { range: "15/12 – 20/12", from: "2026-12-15", to: "2026-12-21" },
   ];
-  return weeks.map((w, i) => ({
+  const groups: { week: number; label?: string; range: string; episodes: PodcastEpisode[] }[] = weeks.map((w, i) => ({
     week: i + 1,
     range: w.range,
     episodes: podcastEpisodes
       .filter((e) => e.airDate >= w.from && e.airDate < w.to)
       .sort((a, b) => a.number - b.number),
   }));
+  // Episodes after the four planned weeks (the season's special) get their own group.
+  const after = podcastEpisodes
+    .filter((e) => e.airDate >= weeks[weeks.length - 1].to)
+    .sort((a, b) => a.number - b.number);
+  if (after.length) {
+    const [, m, d] = after[0].airDate.split("-");
+    groups.push({ week: weeks.length + 1, label: "Tập đặc biệt", range: `${d}/${m}`, episodes: after });
+  }
+  return groups;
 }
 
 const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];

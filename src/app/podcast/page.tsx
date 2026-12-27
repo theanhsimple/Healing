@@ -132,7 +132,7 @@ export default function PodcastPage() {
             {episodesByWeek().map((week) => (
               <div key={week.week} className="editorial-grid gap-y-4">
                 <h3 className="col-span-4 md:col-span-2 lg:col-span-3">
-                  <span className="eyebrow block text-muted">Tuần {week.week}</span>
+                  <span className="eyebrow block text-muted">{week.label ?? `Tuần ${week.week}`}</span>
                   <span className="mt-1 block text-sm text-foreground">{week.range}</span>
                 </h3>
                 <ol className="col-span-4 border-t border-border md:col-span-6 lg:col-span-9">
