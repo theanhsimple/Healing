@@ -2872,7 +2872,7 @@ Hôm nay, anh muốn dành lại một tấm bưu thiếp trắng.
 
 Nếu có phần hai, anh muốn đó là câu chuyện do cả hai đứa cùng viết.
 
-Em có muốn cùng anh viết tiếp phần hai không?
+Em hãy cùng anh viết tiếp phần 2 nhé?
 `),
   },
 ];
