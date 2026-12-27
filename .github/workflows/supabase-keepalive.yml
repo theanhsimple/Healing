@@ -1,0 +1,45 @@
+# Giữ dự án Supabase (lượt nghe podcast + game) không bị tự ngưng.
+#
+# Gói Supabase miễn phí tự ngưng dự án sau 7 ngày không có hoạt động.
+# Lịch này cứ 3 ngày gọi Supabase một lần để giữ dự án hoạt động, NHƯNG chỉ khi
+# trang vẫn đang được dùng: nếu đã hơn 50 ngày không ai ghé trang podcast,
+# nghe, hay chơi game, lịch tự tắt và Supabase sẽ tự ngưng khoảng 1 tuần sau.
+# Muốn bật lại: khôi phục dự án trong Supabase Dashboard, rồi vào tab Actions
+# của repo, chọn "Supabase keep-alive" và bấm "Enable workflow".
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://wlpjtgtmkkcovnhiklak.supabase.co
+      # Public anon key (meant for browsers; the tables are locked behind RLS).
+      SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndscGp0Z3Rta2tjb3ZuaGlrbGFrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0Nzk4NjAsImV4cCI6MjExMTA1NTg2MH0.j-LrJ61fdDMz5diFR516wLO79LNDwzxVQwJb6ky_ePo
+      IDLE_DAYS: "50"
+    steps:
+      - name: Ping Supabase and check when the site was last used
+        id: ping
+        run: |
+          last=$(curl -fsS --retry 3 --retry-delay 20 -X POST "$SUPABASE_URL/rest/v1/rpc/site_last_activity" \
+            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" -d '{}' | tr -d '"')
+          echo "Last used: $last"
+          idle=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
+          echo "Idle for $idle day(s)"
+          echo "idle=$idle" >> "$GITHUB_OUTPUT"
+      - name: Turn this schedule off after a long idle stretch
+        if: ${{ fromJSON(steps.ping.outputs.idle) > fromJSON(env.IDLE_DAYS) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Site unused for more than $IDLE_DAYS days: disabling the keep-alive so Supabase can pause."
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/disable"

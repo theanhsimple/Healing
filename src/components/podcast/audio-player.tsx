@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Download, LoaderCircle, Pause, Play, RotateCcw, RotateCw } from "lucide-react";
 import { cn } from "cn";
 import { formatDuration, formatDurationLong } from "@/lib/format";
+import { LISTEN_AFTER_SECONDS, recordListen } from "@/lib/podcast/listens";
 
 interface AudioPlayerProps {
   src: string;
@@ -14,6 +15,8 @@ interface AudioPlayerProps {
   artwork?: string;
   album?: string;
   downloadName?: string;
+  /** Episode slug: a listen is counted after real playback (see recordListen). */
+  listenSlug?: string;
   className?: string;
 }
 
@@ -31,6 +34,7 @@ export function AudioPlayer({
   artwork,
   album,
   downloadName,
+  listenSlug,
   className,
 }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -41,6 +45,20 @@ export function AudioPlayer({
   const [duration, setDuration] = useState(durationSeconds);
   const [buffered, setBuffered] = useState(0);
   const [rate, setRate] = useState<(typeof RATES)[number]>(1);
+  // Seconds actually heard (seeking does not add to it); counted once per page.
+  const heard = useRef({ seconds: 0, last: -1, counted: false });
+
+  function track(time: number) {
+    const h = heard.current;
+    if (h.counted || !listenSlug) return;
+    const step = time - h.last;
+    if (h.last >= 0 && step > 0 && step < 2) h.seconds += step;
+    h.last = time;
+    if (h.seconds >= LISTEN_AFTER_SECONDS) {
+      h.counted = true;
+      void recordListen(listenSlug);
+    }
+  }
 
   // Lock-screen / notification controls on phones.
   useEffect(() => {
@@ -107,13 +125,25 @@ export function AudioPlayer({
         ref={audioRef}
         src={src}
         preload="metadata"
-        onPlay={() => setPlaying(true)}
+        onPlay={(e) => {
+          setPlaying(true);
+          heard.current.last = e.currentTarget.currentTime;
+        }}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onEnded={(e) => {
+          setPlaying(false);
+          track(e.currentTarget.currentTime);
+        }}
+        onSeeking={(e) => {
+          heard.current.last = e.currentTarget.currentTime;
+        }}
         onWaiting={() => setWaiting(true)}
         onPlaying={() => setWaiting(false)}
         onCanPlay={() => setWaiting(false)}
-        onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          setCurrent(e.currentTarget.currentTime);
+          if (!e.currentTarget.paused) track(e.currentTarget.currentTime);
+        }}
         onDurationChange={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d) && d > 0) setDuration(d);

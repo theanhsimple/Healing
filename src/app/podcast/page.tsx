@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Headphones } from "lucide-react";
 import { EpisodePoster } from "@/components/podcast/episode-poster";
+import { ListenCount } from "@/components/podcast/listen-count";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -93,6 +94,7 @@ export default function PodcastPage() {
               ) : null}
               <p className="mt-5 text-sm text-muted">
                 {formatAirDate(latest.airDate)} · {latest.durationLabel}
+                {latest.audio ? <ListenCount slug={latest.slug} /> : null}
               </p>
               {latest.keyMessage ? (
                 <blockquote className="mt-8 border-l border-accent/60 pl-5 font-display text-xl leading-snug italic text-foreground">
@@ -145,6 +147,7 @@ export default function PodcastPage() {
                           <span className="block text-xs text-muted">
                             {formatAirDateShort(episode.airDate)}
                             {episode.badge ? ` · ${episode.badge}` : null}
+                            {published && episode.audio ? <ListenCount slug={episode.slug} /> : null}
                           </span>
                           <span
                             className={

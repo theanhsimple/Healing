@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ArrowLeft, AudioLines } from "lucide-react";
 import { AudioPlayer } from "@/components/podcast/audio-player";
 import { EpisodePoster } from "@/components/podcast/episode-poster";
+import { ListenCount } from "@/components/podcast/listen-count";
 import { Breadcrumb } from "@/components/postcard/breadcrumb";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Container } from "@/components/ui/container";
@@ -103,6 +104,7 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
             ) : null}
             <p className="mt-5 text-sm text-muted">
               {formatAirDate(episode.airDate)} · {episode.durationLabel}
+              {episode.audio ? <ListenCount slug={episode.slug} /> : null}
             </p>
             {episode.theme ? (
               <p className="mt-2 text-sm text-muted">Chủ đề: {episode.theme}</p>
@@ -118,9 +120,13 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
                 artwork={episode.poster?.src}
                 album={`${podcastSeries.title} — ${podcastSeries.englishTitle}`}
                 downloadName={`${episode.slug}.mp3`}
+                listenSlug={episode.slug}
               />
               <p className="mt-3 text-xs text-muted">
                 Lời của tập ở ngay bên dưới, bạn có thể vừa nghe vừa đọc.
+              </p>
+              <p className="mt-1.5 text-xs text-muted">
+                Trang đếm lượt nghe ẩn danh (loại thiết bị, trình duyệt, quốc gia), không lưu địa chỉ IP hay vị trí chính xác.
               </p>
             </section>
           ) : (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Headphones } from "lucide-react";
 import { EpisodePoster } from "@/components/podcast/episode-poster";
+import { ListenCount } from "@/components/podcast/listen-count";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -43,6 +44,7 @@ export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
           </h2>
           <p className="mt-3 text-sm text-muted">
             {formatAirDate(episode.airDate)} · {episode.durationLabel}
+            {episode.audio ? <ListenCount slug={episode.slug} /> : null}
           </p>
           {episode.tagline ? (
             <p className="mt-4 hidden max-w-lg leading-relaxed text-pretty text-foreground/80 sm:block">
