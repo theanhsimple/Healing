@@ -3165,7 +3165,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
     title: "Tấm bưu thiếp không cần tem",
     tagline: "Hai mươi ngày, hai mươi câu hỏi. Và một tấm bưu thiếp còn để trống…",
     airDate: "2026-12-24",
-    durationLabel: "6–8 phút",
+    durationLabel: "7 phút 8 giây",
     status: "published",
     keyMessage: "Phần một, anh kể em nghe. Phần hai, mình cùng viết nhé.",
     poster: {
@@ -3173,6 +3173,10 @@ export const podcastEpisodes: PodcastEpisode[] = [
       alt: "Poster tập đặc biệt: tấm bưu thiếp trắng ghi “A New Chapter” cùng phong bì và chiếc bút trên bàn gỗ cạnh cửa sổ tuyết rơi, tách ca cao, đèn lồng, cây thông Giáng sinh và quả cầu tuyết — Tấm bưu thiếp không cần tem, mở ra Season 02: Câu chuyện của hai đứa mình",
       width: 1086,
       height: 1448,
+    },
+    audio: {
+      src: asset("/audio/podcast/tap-12-1-tam-buu-thiep-khong-can-tem.mp3?v=1"),
+      durationSeconds: 428,
     },
     script: episodeSpecialScript,
   },
