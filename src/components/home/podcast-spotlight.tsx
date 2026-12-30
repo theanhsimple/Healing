@@ -5,12 +5,11 @@ import { ListenCount } from "@/components/podcast/listen-count";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { episodeNo, formatAirDate, nextEpisode, podcastSeries, type PodcastEpisode } from "@/data/podcast";
+import { episodeLabel, formatAirDate, nextEpisode, podcastSeries, type PodcastEpisode } from "@/data/podcast";
 import { routes } from "@/lib/routes";
 
 /** Home: the podcast's latest episode — compact, one screen tall at most. */
 export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
-  const number = episodeNo(episode);
   const next = nextEpisode(episode);
   const href = `${routes.podcastEpisode(episode.slug)}${episode.audio ? "#nghe" : ""}`;
 
@@ -37,7 +36,7 @@ export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
             className="mt-3 font-display text-display-md font-medium text-balance md:text-display-lg"
           >
             <span className="block text-base font-normal not-italic text-muted md:text-lg">
-              Tập {number}
+              {episodeLabel(episode)}
               {episode.badge ? ` · ${episode.badge}` : null}
             </span>
             {episode.title}
@@ -63,7 +62,7 @@ export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
             <Button asChild size="lg">
               <Link href={href}>
                 {episode.audio ? <Headphones aria-hidden /> : null}
-                {episode.audio ? `Nghe tập ${number}` : "Đọc tấm bưu thiếp"}
+                {episode.audio ? `Nghe ${episodeLabel(episode).toLowerCase()}` : "Đọc tấm bưu thiếp"}
                 {episode.audio ? null : <ArrowRight aria-hidden />}
               </Link>
             </Button>

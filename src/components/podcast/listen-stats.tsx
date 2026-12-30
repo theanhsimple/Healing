@@ -5,7 +5,7 @@ import { LoaderCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fetchListenStats, listensEnabled, type ListenStatsData } from "@/lib/podcast/listens";
 
-type Episode = { slug: string; no: string; title: string };
+type Episode = { slug: string; label: string; title: string };
 type Row = { k: string; n: number };
 
 const STATS_KEY = "lp-podcast:stats-code";
@@ -165,8 +165,8 @@ export function ListenStats({ episodes }: { episodes: Episode[] }) {
   if (!data) return null;
 
   const byEpisode = new Map(data.episodes.map((e) => [e.slug, e.n]));
-  const episodeRows: Row[] = episodes.map((e) => ({ k: `Tập ${e.no} · ${e.title}`, n: byEpisode.get(e.slug) ?? 0 }));
-  const titleOf = new Map(episodes.map((e) => [e.slug, `Tập ${e.no}`]));
+  const episodeRows: Row[] = episodes.map((e) => ({ k: `${e.label} · ${e.title}`, n: byEpisode.get(e.slug) ?? 0 }));
+  const titleOf = new Map(episodes.map((e) => [e.slug, e.label]));
 
   return (
     <div className="mt-12 flex flex-col gap-14">

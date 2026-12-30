@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import Image from "next/image";
 import { LoaderCircle, Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { cn } from "cn";
@@ -14,7 +14,15 @@ interface VideoPlayerProps {
   title: string;
   /** Shown before the media's own metadata has loaded. */
   durationSeconds?: number;
+  /** Called when playback reaches the end. */
+  onEnded?: () => void;
+  /** Lets a parent start playback from its own button (inside the same tap, as phones require). */
+  ref?: React.Ref<VideoPlayerHandle>;
   className?: string;
+}
+
+export interface VideoPlayerHandle {
+  play: () => void;
 }
 
 type WebkitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
@@ -31,7 +39,7 @@ const ERROR_MESSAGES: Record<number, string> = {
  * own events — every state shown (loading, playing, buffered, error) is the
  * browser's real playback state.
  */
-export function VideoPlayer({ src, poster, title, durationSeconds = 0, className }: VideoPlayerProps) {
+export function VideoPlayer({ src, poster, title, durationSeconds = 0, onEnded, ref, className }: VideoPlayerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<WebkitVideo>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -70,6 +78,7 @@ export function VideoPlayer({ src, poster, title, durationSeconds = 0, className
     // surface through the element's "error" event.
     el.play().catch(() => {});
   }
+  useImperativeHandle(ref, () => ({ play }));
 
   function togglePlay() {
     const el = video();
@@ -201,6 +210,7 @@ export function VideoPlayer({ src, poster, title, durationSeconds = 0, className
           setEnded(true);
           setPlaying(false);
           setIdle(false);
+          onEnded?.();
         }}
         onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
         onDurationChange={(e) => {

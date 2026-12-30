@@ -20,6 +20,8 @@ export interface PodcastEpisode {
   number: number;
   /** Short label for bonus episodes, e.g. "Sunday Extra". */
   badge?: string;
+  /** The season's special: shown as "Tập đặc biệt", never with a number. */
+  special?: boolean;
   slug: string;
   title: string;
   tagline?: string;
@@ -3159,8 +3161,8 @@ export const podcastEpisodes: PodcastEpisode[] = [
     script: episode12Script,
   },
   {
-    number: 12.1,
-    badge: "Đặc biệt",
+    number: 12.1, // keeps its place after episode 12; the number itself is never shown
+    special: true,
     slug: "tap-12-1-tam-buu-thiep-khong-can-tem",
     title: "Tấm bưu thiếp không cần tem",
     tagline: "Hai mươi ngày, hai mươi câu hỏi. Và một tấm bưu thiếp còn để trống…",
@@ -3175,7 +3177,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
       height: 1448,
     },
     audio: {
-      src: asset("/audio/podcast/tap-12-1-tam-buu-thiep-khong-can-tem.mp3?v=1"),
+      src: asset("/audio/podcast/tap-12-1-tam-buu-thiep-khong-can-tem.mp3?v=2"),
       durationSeconds: 428,
     },
     script: episodeSpecialScript,
@@ -3193,6 +3195,11 @@ export function getEpisode(slug: string): PodcastEpisode | undefined {
 export function episodeNo(episode: Pick<PodcastEpisode, "number">): string {
   const [whole, part] = String(episode.number).split(".");
   return whole.padStart(2, "0") + (part ? `.${part}` : "");
+}
+
+/** "Tập 03" — or "Tập đặc biệt" for the special, which carries no number. */
+export function episodeLabel(episode: Pick<PodcastEpisode, "number" | "special">): string {
+  return episode.special ? "Tập đặc biệt" : `Tập ${episodeNo(episode)}`;
 }
 
 /** The episode that follows in the schedule (bonus episodes included). */

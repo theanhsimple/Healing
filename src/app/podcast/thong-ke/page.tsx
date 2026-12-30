@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ListenStats } from "@/components/podcast/listen-stats";
 import { Container } from "@/components/ui/container";
-import { episodeNo, publishedEpisodes } from "@/data/podcast";
+import { episodeLabel, publishedEpisodes } from "@/data/podcast";
 
 export const metadata: Metadata = {
   title: "Thống kê lượt nghe",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ListenStatsPage() {
   const episodes = publishedEpisodes
     .filter((e) => e.audio)
-    .map((e) => ({ slug: e.slug, no: episodeNo(e), title: e.title }));
+    .map((e) => ({ slug: e.slug, label: episodeLabel(e), title: e.title }));
   return (
     <Container className="pt-14 pb-20 md:pt-20 md:pb-28">
       <p className="eyebrow text-accent">Podcast · Chỉ mình bạn xem</p>

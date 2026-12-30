@@ -10,7 +10,7 @@ import { Breadcrumb } from "@/components/postcard/breadcrumb";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Container } from "@/components/ui/container";
 import {
-  episodeNo,
+  episodeLabel,
   formatAirDate,
   getEpisode,
   nextEpisode,
@@ -29,7 +29,7 @@ export async function generateMetadata({
   const episode = getEpisode((await params).slug);
   if (!episode) return { title: "Không tìm thấy" };
   return {
-    title: `Tập ${episodeNo(episode)} · ${episode.title}`,
+    title: `${episodeLabel(episode)} · ${episode.title}`,
     description: episode.tagline,
     openGraph: { type: "article", images: episode.poster ? [episode.poster.src] : undefined },
   };
@@ -61,7 +61,7 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
   const episode = getEpisode(slug);
   if (!episode) notFound();
 
-  const number = episodeNo(episode);
+  const label = episodeLabel(episode);
   const next = nextEpisode(episode);
 
   return (
@@ -71,7 +71,7 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
           items={[
             { label: "Trang chủ", href: routes.home },
             { label: "Podcast", href: routes.podcast },
-            { label: `Tập ${number}` },
+            { label },
           ]}
         />
       </Container>
@@ -91,7 +91,7 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
         <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
           <header>
             <p className="eyebrow text-accent">
-              {podcastSeries.englishTitle} · Tập {number}
+              {podcastSeries.englishTitle} · {label}
               {episode.badge ? ` · ${episode.badge}` : null}
             </p>
             <h1 className="mt-4 font-display text-display-xl font-medium text-balance">
@@ -115,7 +115,7 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
             <section id="nghe" aria-label="Nghe tập này" className="mt-10 scroll-mt-[calc(var(--header-height)+24px)]">
               <AudioPlayer
                 src={episode.audio.src}
-                title={`Tập ${number} · ${episode.title}`}
+                title={`${label} · ${episode.title}`}
                 durationSeconds={episode.audio.durationSeconds}
                 artwork={episode.poster?.src}
                 album={`${podcastSeries.title} — ${podcastSeries.englishTitle}`}

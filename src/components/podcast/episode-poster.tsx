@@ -25,7 +25,7 @@ export function EpisodePoster({ episode, sizes, preload, className }: EpisodePos
       ) : (
         <div className="flex h-full flex-col justify-between p-6 text-[#f7f7f4]">
           <p className="eyebrow text-[#f7f7f4]/60">The Little Postcard Project</p>
-          <p className="font-display text-6xl italic">{episodeNo(episode)}</p>
+          <p className="font-display text-6xl italic">{episode.special ? "✦" : episodeNo(episode)}</p>
         </div>
       )}
     </div>
