@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, AudioLines } from "lucide-react";
 import { AudioPlayer } from "@/components/podcast/audio-player";
+import { EpisodeFilm } from "@/components/podcast/episode-film";
 import { EpisodePoster } from "@/components/podcast/episode-poster";
 import { ListenCount } from "@/components/podcast/listen-count";
 import { Breadcrumb } from "@/components/postcard/breadcrumb";
@@ -80,11 +81,15 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
         {/* Poster: sticky alongside the text on wide screens */}
         <div className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-1">
           <div className="lg:sticky lg:top-[calc(var(--header-height)+32px)]">
-            <EpisodePoster
-              episode={episode}
-              preload
-              sizes="(min-width: 1376px) 507px, (min-width: 1024px) 38vw, (min-width: 768px) 72vw, 100vw"
-            />
+            {episode.film ? (
+              <EpisodeFilm title={`${label} · ${episode.title}`} poster={episode.film.poster} durationSeconds={episode.film.durationSeconds} />
+            ) : (
+              <EpisodePoster
+                episode={episode}
+                preload
+                sizes="(min-width: 1376px) 507px, (min-width: 1024px) 38vw, (min-width: 768px) 72vw, 100vw"
+              />
+            )}
           </div>
         </div>
 
@@ -129,6 +134,10 @@ async function EpisodeView({ params }: Pick<PageProps<"/podcast/[slug]">, "param
                 Trang đếm lượt nghe ẩn danh (loại thiết bị, trình duyệt, quốc gia), không lưu địa chỉ IP hay vị trí chính xác.
               </p>
             </section>
+          ) : episode.film ? (
+            <p className="mt-10 border-y border-border py-5 text-sm text-muted">
+              Tập này là một thước phim ngắn có phụ đề. Bạn bật âm thanh lên để nghe trọn lời chúc nhé.
+            </p>
           ) : (
             <aside className="mt-10 flex gap-4 border-y border-border py-5 text-sm text-muted">
               <AudioLines aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />

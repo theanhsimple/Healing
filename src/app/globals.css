@@ -664,14 +664,6 @@
   color-scheme: light;
   color: var(--foreground);
 }
-/* The envelope keeps its paper colours on these always-light pages. */
-.game-light .envelope {
-  --env: #f6efe4;
-  --env-dark: #ecdfcc;
-}
-.game-light .envelope-letter {
-  background-color: #fdfbf6;
-}
 
 @keyframes moment-saved {
   0% {

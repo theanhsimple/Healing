@@ -1,5 +1,5 @@
 /**
- * A New Chapter 2027 — the special episode's gate.
+ * The gate for an episode told as a film ("Lời chúc năm mới").
  *
  * The film is not part of this (public) site: it sits in a private Supabase
  * Storage bucket. A database function tells the browser the server time and
@@ -16,10 +16,7 @@ const ANON =
 const BUCKET = "new-chapter";
 const HEADERS = { apikey: ANON, Authorization: `Bearer ${ANON}`, "Content-Type": "application/json" };
 
-/** 00:00 on 1 January 2027 in Vietnam (UTC+7) — shown until the server answers. */
-export const RELEASE_AT = Date.parse("2027-01-01T00:00:00+07:00");
-
-const PREVIEW_KEY = "lp-new-chapter:code";
+const PREVIEW_KEY = "lp-podcast-film:code";
 // The owner code from A Little Game for Two opens the preview too.
 const GAME_CODE_KEY = "lp-little-game:code";
 

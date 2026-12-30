@@ -62,7 +62,11 @@ export function PodcastSpotlight({ episode }: { episode: PodcastEpisode }) {
             <Button asChild size="lg">
               <Link href={href}>
                 {episode.audio ? <Headphones aria-hidden /> : null}
-                {episode.audio ? `Nghe ${episodeLabel(episode).toLowerCase()}` : "Đọc tấm bưu thiếp"}
+                {episode.audio
+                  ? `Nghe ${episodeLabel(episode).toLowerCase()}`
+                  : episode.film
+                    ? `Xem ${episodeLabel(episode).toLowerCase()}`
+                    : "Đọc tấm bưu thiếp"}
                 {episode.audio ? null : <ArrowRight aria-hidden />}
               </Link>
             </Button>

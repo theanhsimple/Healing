@@ -107,7 +107,9 @@ export default function PodcastPage() {
                   {latest.audio ? <Headphones aria-hidden /> : null}
                   {latest.audio
                     ? `Nghe ${episodeLabel(latest).toLowerCase()}`
-                    : "Đọc tấm bưu thiếp"}
+                    : latest.film
+                      ? `Xem ${episodeLabel(latest).toLowerCase()}`
+                      : "Đọc tấm bưu thiếp"}
                   {latest.audio ? null : <ArrowRight aria-hidden />}
                 </Link>
               </Button>

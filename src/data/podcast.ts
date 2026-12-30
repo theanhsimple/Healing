@@ -20,8 +20,10 @@ export interface PodcastEpisode {
   number: number;
   /** Short label for bonus episodes, e.g. "Sunday Extra". */
   badge?: string;
-  /** The season's special: shown as "Tập đặc biệt", never with a number. */
+  /** A special outside the numbered run: shown as "Tập đặc biệt", never with a number. */
   special?: boolean;
+  /** An episode told as a short film instead of an audio track (the film itself is kept in private storage). */
+  film?: { poster: string; durationSeconds: number };
   slug: string;
   title: string;
   tagline?: string;
@@ -3161,8 +3163,8 @@ export const podcastEpisodes: PodcastEpisode[] = [
     script: episode12Script,
   },
   {
-    number: 12.1, // keeps its place after episode 12; the number itself is never shown
-    special: true,
+    number: 12.1,
+    badge: "Đặc biệt",
     slug: "tap-12-1-tam-buu-thiep-khong-can-tem",
     title: "Tấm bưu thiếp không cần tem",
     tagline: "Hai mươi ngày, hai mươi câu hỏi. Và một tấm bưu thiếp còn để trống…",
@@ -3177,10 +3179,28 @@ export const podcastEpisodes: PodcastEpisode[] = [
       height: 1448,
     },
     audio: {
-      src: asset("/audio/podcast/tap-12-1-tam-buu-thiep-khong-can-tem.mp3?v=2"),
+      src: asset("/audio/podcast/tap-12-1-tam-buu-thiep-khong-can-tem.mp3?v=1"),
       durationSeconds: 428,
     },
     script: episodeSpecialScript,
+  },
+  {
+    number: 13, // only for ordering: a special carries no number
+    special: true,
+    slug: "loi-chuc-nam-moi",
+    title: "Lời chúc năm mới",
+    tagline: "Một lời chúc nhỏ dành cho em, vào đúng khoảnh khắc năm mới.",
+    airDate: "2027-01-01",
+    durationLabel: "1 phút 51 giây",
+    status: "published",
+    keyMessage: "2026 was our beginning. 2027 is our next chapter.",
+    poster: {
+      src: asset("/images/podcast/loi-chuc-nam-moi.jpg"),
+      alt: "Poster tập đặc biệt Lời chúc năm mới: tranh màu nước hai người đứng cạnh nhau trên sân thượng ngắm pháo hoa vàng và hồng nở trên thành phố lúc giao thừa — A New Chapter 2027",
+      width: 1086,
+      height: 1448,
+    },
+    film: { poster: asset("/images/podcast/loi-chuc-nam-moi-film.jpg"), durationSeconds: 111 },
   },
 ];
 
@@ -3222,13 +3242,15 @@ export function episodesByWeek(): { week: number; label?: string; range: string;
       .filter((e) => e.airDate >= w.from && e.airDate < w.to)
       .sort((a, b) => a.number - b.number),
   }));
-  // Episodes after the four planned weeks (the season's special) get their own group.
+  // Episodes after the four planned weeks (the specials) get their own group.
   const after = podcastEpisodes
     .filter((e) => e.airDate >= weeks[weeks.length - 1].to)
     .sort((a, b) => a.number - b.number);
   if (after.length) {
-    const [, m, d] = after[0].airDate.split("-");
-    groups.push({ week: weeks.length + 1, label: "Tập đặc biệt", range: `${d}/${m}`, episodes: after });
+    const dm = (iso: string) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
+    const first = dm(after[0].airDate);
+    const last = dm(after[after.length - 1].airDate);
+    groups.push({ week: weeks.length + 1, label: "Tập đặc biệt", range: first === last ? first : `${first} – ${last}`, episodes: after });
   }
   return groups;
 }
