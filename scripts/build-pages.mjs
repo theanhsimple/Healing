@@ -9,7 +9,7 @@
  * Two builds are needed because Next.js bakes the base path into every URL.
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, rmSync } from "node:fs";
+import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
 
 const DIST = "dist-pages";
 const builds = [
@@ -27,4 +27,7 @@ for (const b of builds) {
   if (status !== 0 || !existsSync("out/index.html")) process.exit(status || 1);
   cpSync("out", b.dir, { recursive: true });
 }
+// The gh-pages branch holds finished static files, not the Next.js project, so
+// Vercel must not try to build it (it fails with "No Next.js version detected").
+writeFileSync(`${DIST}/vercel.json`, `${JSON.stringify({ git: { deploymentEnabled: false } }, null, 2)}\n`);
 console.log(`\n✓ ${DIST}/ ready for the gh-pages branch`);
