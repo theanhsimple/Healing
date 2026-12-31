@@ -3191,7 +3191,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
     title: "Lời chúc năm mới",
     tagline: "Một lời chúc nhỏ dành cho em, vào đúng khoảnh khắc năm mới.",
     airDate: "2027-01-01",
-    durationLabel: "1 phút 53 giây",
+    durationLabel: "2 phút 16 giây",
     status: "published",
     keyMessage: "2026 was our beginning. 2027 is our next chapter.",
     poster: {
@@ -3200,7 +3200,7 @@ export const podcastEpisodes: PodcastEpisode[] = [
       width: 1086,
       height: 1448,
     },
-    film: { poster: asset("/images/podcast/loi-chuc-nam-moi-3d-film.jpg"), durationSeconds: 113 },
+    film: { poster: asset("/images/podcast/loi-chuc-nam-moi-3d-film.jpg"), durationSeconds: 136 },
   },
 ];
 
