@@ -3195,12 +3195,12 @@ export const podcastEpisodes: PodcastEpisode[] = [
     status: "published",
     keyMessage: "2026 was our beginning. 2027 is our next chapter.",
     poster: {
-      src: asset("/images/podcast/loi-chuc-nam-moi.jpg"),
-      alt: "Poster tập đặc biệt Lời chúc năm mới: tranh màu nước hai người đứng cạnh nhau trên sân thượng ngắm pháo hoa vàng và hồng nở trên thành phố lúc giao thừa — A New Chapter 2027",
+      src: asset("/images/podcast/loi-chuc-nam-moi-3d.jpg"),
+      alt: "Poster tập đặc biệt Lời chúc năm mới: tranh hoạt hình 3D hai người nắm tay, nhìn nhau trên ban công bên sông, phố cổ lên đèn và pháo hoa nở trên trời lúc giao thừa — A New Chapter 2027",
       width: 1086,
       height: 1448,
     },
-    film: { poster: asset("/images/podcast/loi-chuc-nam-moi-film.jpg"), durationSeconds: 111 },
+    film: { poster: asset("/images/podcast/loi-chuc-nam-moi-3d-film.jpg"), durationSeconds: 111 },
   },
 ];
 
