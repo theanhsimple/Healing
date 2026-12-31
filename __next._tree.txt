@@ -6,4 +6,4 @@
 :HL["/Healing/_next/static/media/b57845f0cf557e59-s.p.1xtu7gopqv2u0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/Healing/_next/static/media/c40ab104e8736d09-s.p.40nt-n84502dc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"9krEml9Do-ChlM8U9n_9_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"fB_RRw2xK5rOcypgqbzC5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
